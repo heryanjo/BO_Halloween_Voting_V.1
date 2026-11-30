@@ -1,6 +1,6 @@
 {
-  "name": "BLACK OWL — HALLOWEEN BEST COSTUME VOTING",
-  "description": "Official guest voting portal and live leaderboard for Black Owl Halloween Best Costume Night.",
+  "name": "KIDS GOT TALENT — CHRISTMAS VOTING",
+  "description": "Official guest voting portal and live leaderboard for Kids Got Talent Christmas at Black Owl.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

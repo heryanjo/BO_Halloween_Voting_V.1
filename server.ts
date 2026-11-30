@@ -202,7 +202,7 @@ async function startServer() {
     // Bind voter identity to first visited outlet
     votingEngine.bindVoterToOutlet(voterId, code);
 
-    const voterStatus = votingEngine.getVoterStatus(voterId);
+    const voterStatus = votingEngine.getVoterStatus(voterId, code);
     // Sanitize and exclude private fields (e.g. phoneNumber) for public guest ballot
     const contestants = votingEngine.getContestants(code, false, false);
 

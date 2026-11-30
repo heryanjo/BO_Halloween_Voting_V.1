@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 const DATA_DIR = path.join(__dirname, '..', '..', 'data');
 const DB_FILE = path.join(DATA_DIR, 'database.json');
 
-export const EVENT_ID = 'bo-halloween-2026';
+export const EVENT_ID = 'kgt-christmas-2026';
 const SECRET_SALT = process.env.VOTER_HASH_SALT || 'black-owl-halloween-secret-salt-2026';
 
 export const INITIAL_OUTLETS: Record<OutletCode, Outlet> = {
@@ -196,7 +196,7 @@ const SEED_PHOTOS = [
 export class VotingEngine {
   private outlets: Map<OutletCode, Outlet> = new Map();
   private contestants: Map<string, Contestant> = new Map();
-  private votes: Map<string, VoteRecord> = new Map(); // key: eventId + ":" + voterHash
+  private votes: Map<string, VoteRecord> = new Map(); // key: eventId + ":" + outletCode + ":" + voterHash (1 vote per outlet)
   private boundOutlets: Map<string, OutletCode> = new Map(); // key: voterHash -> first bound outlet
   private auditLogs: AuditLogEntry[] = [];
   private listeners: Set<(outletCode: OutletCode) => void> = new Set();
@@ -270,8 +270,9 @@ export class VotingEngine {
         }
       }
       if (parsed.votes) {
-        for (const [k, v] of parsed.votes) {
-          this.votes.set(k, v);
+        for (const [, v] of parsed.votes as [string, VoteRecord][]) {
+          // Re-key every record per outlet (migrates legacy event-wide keys)
+          this.votes.set(this.voteKey(v.outletCode, v.voterHash), v);
         }
       }
       if (parsed.boundOutlets) {
@@ -363,6 +364,11 @@ export class VotingEngine {
 
   public hashVoterIdentity(voterId: string): string {
     return crypto.createHmac('sha256', SECRET_SALT).update(voterId.trim()).digest('hex');
+  }
+
+  // A voter gets exactly one ballot per outlet.
+  private voteKey(outletCode: OutletCode, voterHash: string): string {
+    return `${EVENT_ID}:${outletCode}:${voterHash}`;
   }
 
   // Bind voter identity to first outlet
@@ -694,7 +700,8 @@ export class VotingEngine {
   }
 
   // Voting Status check
-  public getVoterStatus(voterId: string): {
+  // With outletCode: status for that outlet. Without: the voter's most recent vote anywhere.
+  public getVoterStatus(voterId: string, outletCode?: OutletCode): {
     hasVoted: boolean;
     voteRecord?: VoteRecord;
     contestant?: Contestant;
@@ -702,8 +709,16 @@ export class VotingEngine {
   } {
     if (!voterId) return { hasVoted: false };
     const voterHash = this.hashVoterIdentity(voterId);
-    const voteKey = `${EVENT_ID}:${voterHash}`;
-    const voteRecord = this.votes.get(voteKey);
+    let voteRecord: VoteRecord | undefined;
+    if (outletCode) {
+      voteRecord = this.votes.get(this.voteKey(outletCode, voterHash));
+    } else {
+      for (const v of this.votes.values()) {
+        if (v.voterHash === voterHash && (!voteRecord || v.timestamp > voteRecord.timestamp)) {
+          voteRecord = v;
+        }
+      }
+    }
     const boundOutlet = this.boundOutlets.get(voterHash);
 
     if (voteRecord) {
@@ -791,14 +806,14 @@ export class VotingEngine {
             });
           }
 
-          // 4. Duplicate Check: has voter already voted anywhere in this event?
-          const voteKey = `${EVENT_ID}:${voterHash}`;
+          // 4. Duplicate Check: has voter already voted at this outlet?
+          const voteKey = this.voteKey(outletCode, voterHash);
           if (this.votes.has(voteKey)) {
             const existing = this.votes.get(voteKey)!;
             const existingContestant = this.contestants.get(existing.contestantId);
             return resolve({
               success: false,
-              error: `You have already cast your vote in this Halloween event${
+              error: `You have already voted at ${outlet.name}${
                 existingContestant ? ` for ${existingContestant.numberDisplay} - ${existingContestant.name}` : ''
               }.`,
               code: 'DUPLICATE_VOTE',

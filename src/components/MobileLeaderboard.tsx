@@ -28,10 +28,10 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
       {/* Title & Live Totals Bar */}
       <div className="flex items-center justify-between px-1">
         <div>
-          <h2 className="font-['Cinzel'] text-sm sm:text-base font-bold text-[#F7F0EA] tracking-wider uppercase">
+          <h2 className="font-['Fredoka'] text-sm sm:text-base font-bold text-[#F6F8F3] tracking-wider uppercase">
             LIVE STANDINGS
           </h2>
-          <p className="text-[11px] text-[#AFA39B]">
+          <p className="text-[11px] text-[#A7BBA9]">
             {outlet.totalVotes} total verified votes recorded
           </p>
         </div>
@@ -39,7 +39,7 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
           <button
             onClick={onRefresh}
             aria-label="Refresh leaderboard"
-            className="p-2 rounded-xl bg-[#342D2A] border border-[#4A3F39] text-[#D8B37A] hover:text-[#F6AC67] transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-[#16301F] border border-[#2D5A3E] text-[#E2C285] hover:text-[#F0C35A] transition-colors cursor-pointer"
           >
             <svg
               className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`}
@@ -69,16 +69,16 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
               const isThird = rank === 3;
 
               const badgeColor = isFirst
-                ? 'bg-[#D8B37A] text-[#211D1C] border-[#F2D8A7]'
+                ? 'bg-[#E2C285] text-[#0D1F15] border-[#F3E3BC]'
                 : isSecond
-                ? 'bg-[#AFA39B] text-[#211D1C] border-[#E0D8D3]'
-                : 'bg-[#C87D4A] text-[#211D1C] border-[#F6AC67]';
+                ? 'bg-[#A7BBA9] text-[#0D1F15] border-[#DCE5DD]'
+                : 'bg-[#C8303C] text-[#0D1F15] border-[#F0C35A]';
 
               const ringBorder = isFirst
-                ? 'border-2 border-[#D8B37A] shadow-[0_0_20px_rgba(216,179,122,0.3)]'
+                ? 'border-2 border-[#E2C285] shadow-[0_0_20px_rgba(226,194,133,0.3)]'
                 : isSecond
-                ? 'border border-[#AFA39B]/80'
-                : 'border border-[#C87D4A]/80';
+                ? 'border border-[#A7BBA9]/80'
+                : 'border border-[#C8303C]/80';
 
               return (
                 <div
@@ -90,7 +90,7 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
                   {/* Avatar / Portrait with rank badge */}
                   <div className="relative mb-2">
                     <div
-                      className={`relative rounded-2xl overflow-hidden bg-[#27211F] ${ringBorder} ${
+                      className={`relative rounded-2xl overflow-hidden bg-[#10241A] ${ringBorder} ${
                         isFirst ? 'w-20 h-24 sm:w-24 sm:h-28' : 'w-16 h-20 sm:w-20 sm:h-24'
                       }`}
                     >
@@ -104,8 +104,8 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
                         }}
                       />
                       {votedContestantId === contestant.id && (
-                        <div className="absolute inset-0 bg-[#D8B37A]/25 border-2 border-[#D8B37A] flex items-center justify-center">
-                          <span className="bg-[#211D1C]/90 text-[#D8B37A] text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase">
+                        <div className="absolute inset-0 bg-[#E2C285]/25 border-2 border-[#E2C285] flex items-center justify-center">
+                          <span className="bg-[#0D1F15]/90 text-[#E2C285] text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase">
                             Your Vote
                           </span>
                         </div>
@@ -122,16 +122,16 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
 
                   {/* Contestant info */}
                   <div className="w-full px-1 mt-1">
-                    <span className="text-[10px] font-['Cinzel'] font-bold text-[#D8B37A]">
+                    <span className="text-[10px] font-['Fredoka'] font-bold text-[#E2C285]">
                       {contestant.numberDisplay}
                     </span>
-                    <h3 className="font-semibold text-xs text-[#F7F0EA] truncate mt-0.5">
+                    <h3 className="font-semibold text-xs text-[#F6F8F3] truncate mt-0.5">
                       {contestant.name}
                     </h3>
-                    <p className="text-[10px] text-[#F6AC67] truncate font-medium mt-0.5">
+                    <p className="text-[10px] text-[#F0C35A] truncate font-medium mt-0.5">
                       {contestant.instagram || (contestant.costume?.startsWith('@') ? contestant.costume : `@${contestant.costume}`)}
                     </p>
-                    <div className="mt-1 inline-block px-2 py-0.5 rounded-md bg-[#342D2A] border border-[#4A3F39] text-[10px] sm:text-xs font-bold text-[#F6AC67]">
+                    <div className="mt-1 inline-block px-2 py-0.5 rounded-md bg-[#16301F] border border-[#2D5A3E] text-[10px] sm:text-xs font-bold text-[#F0C35A]">
                       {contestant.votes} {contestant.votes === 1 ? 'vote' : 'votes'}
                     </div>
                   </div>
@@ -144,13 +144,13 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
 
       {/* Ranks 4+ List */}
       <div className="space-y-2 pt-2">
-        <h3 className="text-xs font-bold tracking-widest text-[#AFA39B] uppercase px-1">
+        <h3 className="text-xs font-bold tracking-widest text-[#A7BBA9] uppercase px-1">
           All Ranked Contestants
         </h3>
 
         {leaderboard.length === 0 ? (
-          <div className="text-center py-8 bg-[#342D2A] rounded-2xl border border-[#4A3F39]/60 p-4">
-            <p className="text-xs text-[#AFA39B]">No contestants registered yet.</p>
+          <div className="text-center py-8 bg-[#16301F] rounded-2xl border border-[#2D5A3E]/60 p-4">
+            <p className="text-xs text-[#A7BBA9]">No contestants registered yet.</p>
           </div>
         ) : (
           leaderboard.map((contestant) => {
@@ -158,20 +158,20 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
             return (
               <div
                 key={contestant.id}
-                className={`flex items-center justify-between p-3 rounded-2xl bg-[#342D2A] border transition-all ${
+                className={`flex items-center justify-between p-3 rounded-2xl bg-[#16301F] border transition-all ${
                   isVoted
-                    ? 'border-[#D8B37A] ring-1 ring-[#D8B37A]/40'
-                    : 'border-[#4A3F39]/50 hover:border-[#4A3F39]'
+                    ? 'border-[#E2C285] ring-1 ring-[#E2C285]/40'
+                    : 'border-[#2D5A3E]/50 hover:border-[#2D5A3E]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   {/* Rank number */}
-                  <div className="w-7 text-center font-['Cinzel'] font-bold text-sm text-[#AFA39B]">
+                  <div className="w-7 text-center font-['Fredoka'] font-bold text-sm text-[#A7BBA9]">
                     #{contestant.rank}
                   </div>
 
                   {/* Thumbnail */}
-                  <div className="relative w-11 h-13 rounded-xl overflow-hidden bg-[#27211F] flex-shrink-0">
+                  <div className="relative w-11 h-13 rounded-xl overflow-hidden bg-[#10241A] flex-shrink-0">
                     <img
                       src={mediaUrl(contestant.imageUrl)}
                       alt={contestant.name}
@@ -186,19 +186,19 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
                   {/* Info */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-['Cinzel'] font-bold text-[#D8B37A]">
+                      <span className="text-[11px] font-['Fredoka'] font-bold text-[#E2C285]">
                         {contestant.numberDisplay}
                       </span>
-                      <h4 className="font-semibold text-xs sm:text-sm text-[#F7F0EA] truncate">
+                      <h4 className="font-semibold text-xs sm:text-sm text-[#F6F8F3] truncate">
                         {contestant.name}
                       </h4>
                       {isVoted && (
-                        <span className="text-[9px] bg-[#D8B37A]/20 text-[#D8B37A] px-1.5 py-0.2 rounded font-bold uppercase">
+                        <span className="text-[9px] bg-[#E2C285]/20 text-[#E2C285] px-1.5 py-0.2 rounded font-bold uppercase">
                           Your Vote
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#F6AC67] truncate font-medium mt-0.5">
+                    <p className="text-[11px] text-[#F0C35A] truncate font-medium mt-0.5">
                       {contestant.instagram || (contestant.costume?.startsWith('@') ? contestant.costume : `@${contestant.costume}`)}
                     </p>
                   </div>
@@ -206,10 +206,10 @@ export const MobileLeaderboard: React.FC<MobileLeaderboardProps> = ({
 
                 {/* Vote Count Badge */}
                 <div className="flex-shrink-0 text-right pl-2">
-                  <span className="font-['Cinzel'] font-bold text-sm sm:text-base text-[#F6AC67]">
+                  <span className="font-['Fredoka'] font-bold text-sm sm:text-base text-[#F0C35A]">
                     {contestant.votes}
                   </span>
-                  <span className="block text-[10px] text-[#AFA39B] uppercase font-medium">
+                  <span className="block text-[10px] text-[#A7BBA9] uppercase font-medium">
                     {contestant.votes === 1 ? 'vote' : 'votes'}
                   </span>
                 </div>

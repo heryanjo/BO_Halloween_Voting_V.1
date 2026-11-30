@@ -318,8 +318,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
       width: 480,
       margin: 2,
       color: {
-        dark: '#211D1C',
-        light: '#F6AC67',
+        dark: '#0D1F15',
+        light: '#F0C35A',
       },
     })
       .then(setGeneratedQrDataUrl)
@@ -502,13 +502,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
   );
 
   return (
-    <div className="min-h-screen bg-[#1F1A19] text-[#F7F0EA] flex flex-col md:flex-row">
+    <div className="kgt-bg min-h-screen text-[#F6F8F3] flex flex-col md:flex-row">
       {/* Toast Notification */}
       {notification && (
         <div
           className={`fixed top-4 right-4 z-50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border ${
             notification.type === 'success'
-              ? 'bg-[#342D2A] border-[#D8B37A] text-[#F6AC67]'
+              ? 'bg-[#16301F] border-[#E2C285] text-[#F0C35A]'
               : 'bg-rose-950/90 border-rose-500 text-rose-200'
           }`}
         >
@@ -517,33 +517,33 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
       )}
 
       {/* Admin Sidebar */}
-      <aside className="w-full md:w-64 bg-[#26201E] border-r border-[#342D2A] flex flex-col justify-between p-4 flex-shrink-0">
+      <aside className="w-full md:w-64 bg-[#0F2218] border-r border-[#16301F] flex flex-col justify-between p-4 flex-shrink-0">
         <div>
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3 pb-5 border-b border-[#342D2A]">
+          <div className="flex items-center gap-3 pb-5 border-b border-[#16301F]">
             <img
-              src={mediaUrl("/assets/aistudio/BO_LOGO_cc0ca4aa.png")}
-              alt="Black Owl"
-              className="w-11 h-11 object-contain drop-shadow"
+              src={mediaUrl("/assets/kgt/kgt-logo.png")}
+              alt="Kids Got Talent"
+              className="h-10 w-auto max-w-[110px] object-contain drop-shadow"
             />
             <div>
-              <h2 className="font-['Cinzel'] font-bold text-sm tracking-wider text-[#F7F0EA]">
-                BLACK OWL
+              <h2 className="font-['Fredoka'] font-bold text-sm tracking-wider text-[#F6F8F3]">
+                KGT CHRISTMAS
               </h2>
-              <span className="text-[10px] text-[#D8B37A] font-semibold uppercase tracking-widest block">
+              <span className="text-[10px] text-[#E2C285] font-semibold uppercase tracking-widest block">
                 ADMIN PORTAL
               </span>
             </div>
           </div>
 
           {/* Current Staff Profile */}
-          <div className="mt-4 p-3 rounded-2xl bg-[#342D2A] border border-[#4A3F39] text-xs">
-            <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider block">
+          <div className="mt-4 p-3 rounded-2xl bg-[#16301F] border border-[#2D5A3E] text-xs">
+            <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider block">
               Authorized Staff
             </span>
-            <div className="font-bold text-[#F7F0EA] truncate mt-0.5">{currentUser.name}</div>
+            <div className="font-bold text-[#F6F8F3] truncate mt-0.5">{currentUser.name}</div>
             <div className="mt-2 flex items-center justify-between gap-1.5 flex-wrap">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#211D1C] text-[#F6AC67] border border-[#F6AC67]/30">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#0D1F15] text-[#F0C35A] border border-[#F0C35A]/30">
                 {currentUser.role === 'SUPER_ADMIN' ? 'SUPER ADMIN' : `OUTLET ADMIN (${currentUser.assignedOutlet})`}
               </span>
               <button
@@ -556,14 +556,14 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             </div>
 
             {/* Staff Role Switcher for Testing / Permissions Checking */}
-            <div className="mt-3 pt-2 border-t border-[#4A3F39]/60">
-              <label htmlFor="staff-role-switcher" className="text-[9px] text-[#AFA39B] uppercase block mb-1">
+            <div className="mt-3 pt-2 border-t border-[#2D5A3E]/60">
+              <label htmlFor="staff-role-switcher" className="text-[9px] text-[#A7BBA9] uppercase block mb-1">
                 Simulate Authorized Staff:
               </label>
               <select
                 id="staff-role-switcher"
                 aria-label="Simulate Authorized Staff"
-                className="w-full bg-[#211D1C] text-[11px] text-[#F7F0EA] rounded-lg p-1.5 border border-[#4A3F39] focus:outline-none"
+                className="w-full bg-[#0D1F15] text-[11px] text-[#F6F8F3] rounded-lg p-1.5 border border-[#2D5A3E] focus:outline-none"
                 value={currentUser.email}
                 onChange={(e) => {
                   const target = allowedStaff.find((s) => s.email === e.target.value);
@@ -581,7 +581,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               {isSuperAdmin && (
                 <button
                   onClick={() => setIsStaffModalOpen(true)}
-                  className="mt-2.5 w-full py-1.5 px-2 rounded-lg bg-[#F6AC67]/15 hover:bg-[#F6AC67]/25 text-[#F6AC67] border border-[#F6AC67]/30 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="mt-2.5 w-full py-1.5 px-2 rounded-lg bg-[#F0C35A]/15 hover:bg-[#F0C35A]/25 text-[#F0C35A] border border-[#F0C35A]/30 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -594,24 +594,24 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               <button
                 type="button"
                 onClick={() => setIsCustomLoginOpen(!isCustomLoginOpen)}
-                className="mt-2 w-full text-center text-[10px] text-[#AFA39B] hover:text-[#D8B37A] transition-colors cursor-pointer block"
+                className="mt-2 w-full text-center text-[10px] text-[#A7BBA9] hover:text-[#E2C285] transition-colors cursor-pointer block"
               >
                 {isCustomLoginOpen ? '▲ Close Email Login' : '▼ Sign In with another email'}
               </button>
 
               {isCustomLoginOpen && (
-                <form onSubmit={handleCustomLogin} className="mt-2 pt-2 border-t border-[#4A3F39]/60">
+                <form onSubmit={handleCustomLogin} className="mt-2 pt-2 border-t border-[#2D5A3E]/60">
                   <input
                     type="email"
                     placeholder="staff@blackowl.id"
                     value={customLoginEmail}
                     onChange={(e) => setCustomLoginEmail(e.target.value)}
-                    className="w-full bg-[#211D1C] text-[11px] text-[#F7F0EA] rounded-lg p-1.5 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67] mb-1.5"
+                    className="w-full bg-[#0D1F15] text-[11px] text-[#F6F8F3] rounded-lg p-1.5 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A] mb-1.5"
                     required
                   />
                   <button
                     type="submit"
-                    className="w-full py-1 rounded-lg bg-[#D8B37A] text-[#211D1C] font-bold text-[10px] uppercase tracking-wider hover:bg-[#F6AC67] transition-colors cursor-pointer"
+                    className="w-full py-1 rounded-lg bg-[#E2C285] text-[#0D1F15] font-bold text-[10px] uppercase tracking-wider hover:bg-[#F0C35A] transition-colors cursor-pointer"
                   >
                     Authenticate Email
                   </button>
@@ -627,8 +627,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               onClick={() => setActiveSection('contestants')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider cursor-pointer transition-colors ${
                 activeSection === 'contestants'
-                  ? 'bg-[#F6AC67] text-[#211D1C] shadow-md'
-                  : 'text-[#AFA39B] hover:text-[#F7F0EA] hover:bg-[#342D2A]'
+                  ? 'bg-[#F0C35A] text-[#0D1F15] shadow-md'
+                  : 'text-[#A7BBA9] hover:text-[#F6F8F3] hover:bg-[#16301F]'
               }`}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -642,8 +642,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               onClick={() => setActiveSection('voting_control')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider cursor-pointer transition-colors ${
                 activeSection === 'voting_control'
-                  ? 'bg-[#F6AC67] text-[#211D1C] shadow-md'
-                  : 'text-[#AFA39B] hover:text-[#F7F0EA] hover:bg-[#342D2A]'
+                  ? 'bg-[#F0C35A] text-[#0D1F15] shadow-md'
+                  : 'text-[#A7BBA9] hover:text-[#F6F8F3] hover:bg-[#16301F]'
               }`}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -657,8 +657,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               onClick={() => setActiveSection('leaderboard_qr')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider cursor-pointer transition-colors ${
                 activeSection === 'leaderboard_qr'
-                  ? 'bg-[#F6AC67] text-[#211D1C] shadow-md'
-                  : 'text-[#AFA39B] hover:text-[#F7F0EA] hover:bg-[#342D2A]'
+                  ? 'bg-[#F0C35A] text-[#0D1F15] shadow-md'
+                  : 'text-[#A7BBA9] hover:text-[#F6F8F3] hover:bg-[#16301F]'
               }`}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -670,10 +670,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
         </div>
 
         {/* Back to Public Portal Button */}
-        <div className="pt-4 border-t border-[#342D2A]">
+        <div className="pt-4 border-t border-[#16301F]">
           <button
             onClick={onNavigateHome}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] text-xs font-semibold text-[#D8B37A] hover:text-[#F6AC67] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] text-xs font-semibold text-[#E2C285] hover:text-[#F0C35A] transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -686,17 +686,17 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
       {/* Main Admin Content */}
       <div className="flex-1 flex flex-col overflow-x-hidden">
         {/* Top Header with Outlet Scope */}
-        <header className="p-4 sm:p-6 bg-[#211D1C] border-b border-[#342D2A] flex flex-wrap items-center justify-between gap-4">
+        <header className="p-4 sm:p-6 bg-[#0D1F15] border-b border-[#16301F] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div>
-              <span className="text-[10px] text-[#AFA39B] font-bold uppercase tracking-wider block">
+              <span className="text-[10px] text-[#A7BBA9] font-bold uppercase tracking-wider block">
                 Active Venue Scope
               </span>
               <div className="flex items-center gap-3 mt-0.5">
                 {isSuperAdmin ? (
                   <select
                     aria-label="Select Venue Outlet"
-                    className="bg-[#342D2A] text-sm font-bold text-[#F7F0EA] rounded-xl px-3 py-1.5 border border-[#4A3F39] focus:outline-none focus:border-[#D8B37A] cursor-pointer"
+                    className="bg-[#16301F] text-sm font-bold text-[#F6F8F3] rounded-xl px-3 py-1.5 border border-[#2D5A3E] focus:outline-none focus:border-[#E2C285] cursor-pointer"
                     value={selectedOutlet}
                     onChange={(e) => setSelectedOutlet(e.target.value as OutletCode)}
                   >
@@ -707,11 +707,11 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                     ))}
                   </select>
                 ) : (
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#342D2A] border border-[#4A3F39]">
-                    <span className="font-['Cinzel'] font-bold text-sm text-[#F7F0EA]">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#16301F] border border-[#2D5A3E]">
+                    <span className="font-['Fredoka'] font-bold text-sm text-[#F6F8F3]">
                       {currentOutletObj?.name} ({selectedOutlet})
                     </span>
-                    <span className="text-[10px] text-[#D8B37A] uppercase font-bold px-1.5 py-0.5 bg-[#211D1C] rounded">
+                    <span className="text-[10px] text-[#E2C285] uppercase font-bold px-1.5 py-0.5 bg-[#0D1F15] rounded">
                       Locked to your Outlet
                     </span>
                   </div>
@@ -742,10 +742,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               href={withBase(`/vote/${selectedOutlet}`)}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] border border-[#4A3F39] text-[#F7F0EA] hover:text-[#F6AC67] font-semibold flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] border border-[#2D5A3E] text-[#F6F8F3] hover:text-[#F0C35A] font-semibold flex items-center gap-1.5"
             >
               <span>Guest Vote</span>
-              <svg className="w-3 h-3 text-[#AFA39B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 text-[#A7BBA9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
@@ -754,10 +754,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               href={withBase(`/leaderboard/${selectedOutlet}`)}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] border border-[#4A3F39] text-[#F7F0EA] hover:text-[#F6AC67] font-semibold flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] border border-[#2D5A3E] text-[#F6F8F3] hover:text-[#F0C35A] font-semibold flex items-center gap-1.5"
             >
               <span>Leaderboard</span>
-              <svg className="w-3 h-3 text-[#AFA39B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 text-[#A7BBA9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
@@ -766,7 +766,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               href={withBase(`/display/${selectedOutlet}`)}
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-1.5 rounded-xl bg-[#F6AC67] hover:bg-[#F29D4E] text-[#211D1C] font-extrabold flex items-center gap-1.5 shadow"
+              className="px-3.5 py-1.5 rounded-xl bg-[#F0C35A] hover:bg-[#E0AE3E] text-[#0D1F15] font-extrabold flex items-center gap-1.5 shadow"
             >
               <span>16:9 LED Screen</span>
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -792,35 +792,35 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           <main className="p-4 sm:p-6 flex-1 space-y-6">
             {/* Summary Metrics */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Total Contestants
                 </span>
-                <div className="text-2xl font-['Cinzel'] font-black text-[#F7F0EA] mt-1">
+                <div className="text-2xl font-['Fredoka'] font-black text-[#F6F8F3] mt-1">
                   {contestants.length}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Total Recorded Votes
                 </span>
-                <div className="text-2xl font-['Cinzel'] font-black text-[#F6AC67] mt-1">
+                <div className="text-2xl font-['Fredoka'] font-black text-[#F0C35A] mt-1">
                   {currentOutletObj?.totalVotes || 0}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Auto-Generated Next #
                 </span>
-                <div className="text-2xl font-['Cinzel'] font-black text-[#D8B37A] mt-1">
+                <div className="text-2xl font-['Fredoka'] font-black text-[#E2C285] mt-1">
                   #{nextNumber.toString().padStart(2, '0')}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Ballot Status
                 </span>
                 <div className="text-sm font-bold text-emerald-400 mt-2 flex items-center gap-2">
@@ -838,10 +838,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                   placeholder="Cari berdasarkan nama, akun IG (@...), no. telepon, atau #nomor..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#2A2422] border border-[#4A3F39] rounded-2xl py-2.5 pl-10 pr-4 text-xs text-[#F7F0EA] placeholder-[#AFA39B] focus:outline-none focus:border-[#D8B37A]"
+                  className="w-full bg-[#112619] border border-[#2D5A3E] rounded-2xl py-2.5 pl-10 pr-4 text-xs text-[#F6F8F3] placeholder-[#A7BBA9] focus:outline-none focus:border-[#E2C285]"
                 />
                 <svg
-                  className="w-4 h-4 text-[#AFA39B] absolute left-3.5 top-3"
+                  className="w-4 h-4 text-[#A7BBA9] absolute left-3.5 top-3"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -865,7 +865,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                 <button
                   onClick={openAddModal}
-                  className="py-2.5 px-4 rounded-2xl bg-[#F6AC67] hover:bg-[#F29D4E] text-[#211D1C] text-xs font-black tracking-widest uppercase flex items-center justify-center gap-2 shadow cursor-pointer"
+                  className="py-2.5 px-4 rounded-2xl bg-[#F0C35A] hover:bg-[#E0AE3E] text-[#0D1F15] text-xs font-black tracking-widest uppercase flex items-center justify-center gap-2 shadow cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
@@ -877,10 +877,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
             {/* Bulk Actions Floating / Sticky Bar */}
             {selectedContestantIds.size > 0 && (
-              <div className="p-3 bg-[#342D2A] border border-[#F6AC67] rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-2xl animate-fade-in">
+              <div className="p-3 bg-[#16301F] border border-[#F0C35A] rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-2xl animate-fade-in">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F6AC67] animate-ping" />
-                  <span className="text-xs font-black text-[#F7F0EA]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F0C35A] animate-ping" />
+                  <span className="text-xs font-black text-[#F6F8F3]">
                     {selectedContestantIds.size} Contestant{selectedContestantIds.size > 1 ? 's' : ''} Selected
                   </span>
                 </div>
@@ -898,7 +898,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedContestantIds(new Set())}
-                    className="px-3 py-1.5 rounded-xl bg-[#211D1C] border border-[#4A3F39] text-[#AFA39B] hover:text-[#F7F0EA] text-xs font-semibold cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#0D1F15] border border-[#2D5A3E] text-[#A7BBA9] hover:text-[#F6F8F3] text-xs font-semibold cursor-pointer"
                   >
                     Deselect All
                   </button>
@@ -907,17 +907,17 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             )}
 
             {/* Contestants Table */}
-            <div className="bg-[#26201E] rounded-3xl border border-[#3E3531] overflow-hidden shadow-xl">
+            <div className="bg-[#0F2218] rounded-3xl border border-[#1D3D29] overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#1D1817] text-[#AFA39B] uppercase font-bold tracking-wider border-b border-[#3E3531]">
+                  <thead className="bg-[#0B1A12] text-[#A7BBA9] uppercase font-bold tracking-wider border-b border-[#1D3D29]">
                     <tr>
                       <th className="py-3 px-3 w-10 text-center">
                         <input
                           type="checkbox"
                           checked={filteredContestants.length > 0 && selectedContestantIds.size === filteredContestants.length}
                           onChange={handleSelectAllContestants}
-                          className="w-4 h-4 rounded accent-[#F6AC67] cursor-pointer"
+                          className="w-4 h-4 rounded accent-[#F0C35A] cursor-pointer"
                           title="Select or deselect all contestants"
                         />
                       </th>
@@ -931,16 +931,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#342D2A]">
+                  <tbody className="divide-y divide-[#16301F]">
                     {isLoading ? (
                       <tr>
-                        <td colSpan={9} className="py-8 text-center text-[#AFA39B]">
+                        <td colSpan={9} className="py-8 text-center text-[#A7BBA9]">
                           Loading contestant data...
                         </td>
                       </tr>
                     ) : filteredContestants.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="py-8 text-center text-[#AFA39B]">
+                        <td colSpan={9} className="py-8 text-center text-[#A7BBA9]">
                           No contestants found matching your criteria.
                         </td>
                       </tr>
@@ -948,8 +948,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       filteredContestants.map((c) => (
                         <tr
                           key={c.id}
-                          className={`hover:bg-[#2F2725] transition-colors ${
-                            selectedContestantIds.has(c.id) ? 'bg-[#F6AC67]/10' : ''
+                          className={`hover:bg-[#142B1D] transition-colors ${
+                            selectedContestantIds.has(c.id) ? 'bg-[#F0C35A]/10' : ''
                           }`}
                         >
                           <td className="py-3 px-3 text-center">
@@ -957,34 +957,34 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                               type="checkbox"
                               checked={selectedContestantIds.has(c.id)}
                               onChange={() => handleToggleSelectContestant(c.id)}
-                              className="w-4 h-4 rounded accent-[#F6AC67] cursor-pointer"
+                              className="w-4 h-4 rounded accent-[#F0C35A] cursor-pointer"
                             />
                           </td>
-                          <td className="py-3 px-4 font-['Cinzel'] font-bold text-sm text-[#D8B37A]">
+                          <td className="py-3 px-4 font-['Fredoka'] font-bold text-sm text-[#E2C285]">
                             {c.numberDisplay}
                           </td>
                           <td className="py-3 px-4">
                             <img
                               src={mediaUrl(c.imageUrl)}
                               alt={c.name}
-                              className="w-10 h-12 rounded-lg object-cover bg-[#171413]"
+                              className="w-10 h-12 rounded-lg object-cover bg-[#08140D]"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src =
                                   'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
                               }}
                             />
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#F7F0EA]">
+                          <td className="py-3 px-4 font-semibold text-[#F6F8F3]">
                             {c.name}
                             {c.isDemo && (
-                              <span className="ml-2 text-[9px] bg-[#3E3531] text-[#AFA39B] px-1.5 py-0.5 rounded font-mono">
+                              <span className="ml-2 text-[9px] bg-[#1D3D29] text-[#A7BBA9] px-1.5 py-0.5 rounded font-mono">
                                 demo
                               </span>
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="inline-flex items-center gap-1 font-medium text-[#F6AC67] bg-[#342D2A] px-2 py-0.5 rounded-lg border border-[#4A3F39]">
-                              <svg className="w-3 h-3 text-[#F6AC67]" fill="currentColor" viewBox="0 0 24 24">
+                            <span className="inline-flex items-center gap-1 font-medium text-[#F0C35A] bg-[#16301F] px-2 py-0.5 rounded-lg border border-[#2D5A3E]">
+                              <svg className="w-3 h-3 text-[#F0C35A]" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                               </svg>
                               {c.instagram || (c.costume.startsWith('@') ? c.costume : `@${c.costume}`)}
@@ -993,7 +993,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                           <td className="py-3 px-4">
                             {c.phoneNumber ? (
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono text-[11px] text-[#F7F0EA]">{c.phoneNumber}</span>
+                                <span className="font-mono text-[11px] text-[#F6F8F3]">{c.phoneNumber}</span>
                                 <a
                                   href={`https://wa.me/${c.phoneNumber.replace(/[^0-9]/g, '')}`}
                                   target="_blank"
@@ -1005,10 +1005,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                                 </a>
                               </div>
                             ) : (
-                              <span className="text-[#AFA39B] italic">-</span>
+                              <span className="text-[#A7BBA9] italic">-</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-right font-['Cinzel'] font-bold text-sm text-[#F6AC67]">
+                          <td className="py-3 px-4 text-right font-['Fredoka'] font-bold text-sm text-[#F0C35A]">
                             {c.votes}
                           </td>
                           <td className="py-3 px-4 text-center">
@@ -1016,7 +1016,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                                 c.isActive
                                   ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
-                                  : 'bg-[#3E3531] text-[#AFA39B] border border-[#4A3F39]'
+                                  : 'bg-[#1D3D29] text-[#A7BBA9] border border-[#2D5A3E]'
                               }`}
                             >
                               {c.isActive ? 'Active' : 'Hidden'}
@@ -1026,7 +1026,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                             <div className="inline-flex items-center gap-1.5">
                               <button
                                 onClick={() => openEditModal(c)}
-                                className="p-1.5 rounded-lg bg-[#342D2A] hover:bg-[#3E3531] text-[#D8B37A] hover:text-[#F6AC67] transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[#16301F] hover:bg-[#1D3D29] text-[#E2C285] hover:text-[#F0C35A] transition-colors cursor-pointer"
                                 title="Edit Contestant"
                               >
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1036,7 +1036,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                               <button
                                 onClick={() => handleToggleHide(c)}
-                                className="p-1.5 rounded-lg bg-[#342D2A] hover:bg-[#3E3531] text-[#AFA39B] hover:text-[#F7F0EA] transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[#16301F] hover:bg-[#1D3D29] text-[#A7BBA9] hover:text-[#F6F8F3] transition-colors cursor-pointer"
                                 title={c.isActive ? 'Hide Contestant' : 'Unhide Contestant'}
                               >
                                 {c.isActive ? (
@@ -1053,7 +1053,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                               <button
                                 onClick={() => setContestantToDelete(c)}
-                                className="p-1.5 rounded-lg bg-[#342D2A] hover:bg-rose-950 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[#16301F] hover:bg-rose-950 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
                                 title="Delete Contestant"
                               >
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1076,15 +1076,15 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
         {activeSection === 'voting_control' && (
           <main className="p-4 sm:p-6 flex-1 space-y-6 max-w-4xl">
             {/* Primary Start / Close Voting Action Card */}
-            <div className="p-6 rounded-3xl bg-[#26201E] border border-[#3E3531] shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="p-6 rounded-3xl bg-[#0F2218] border border-[#1D3D29] shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               <div>
-                <span className="text-[10px] font-bold text-[#F6AC67] tracking-widest uppercase block">
+                <span className="text-[10px] font-bold text-[#F0C35A] tracking-widest uppercase block">
                   EVENT STATUS CONTROL
                 </span>
-                <h3 className="font-['Cinzel'] text-xl font-black text-[#F7F0EA] mt-1">
+                <h3 className="font-['Fredoka'] text-xl font-black text-[#F6F8F3] mt-1">
                   {currentOutletObj?.name} Ballot Collection
                 </h3>
-                <p className="text-xs text-[#AFA39B] mt-1 max-w-md leading-relaxed">
+                <p className="text-xs text-[#A7BBA9] mt-1 max-w-md leading-relaxed">
                   {currentOutletObj?.votingActive
                     ? 'Voting is OPEN. Venue guests can scan table QR codes and cast ballots for active contestants.'
                     : 'Voting is CLOSED. Guests can inspect contestants and view the leaderboard, but cannot cast new ballots.'}
@@ -1105,57 +1105,57 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
             {/* Voting Metrics Overview */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Total Venue Votes
                 </span>
-                <div className="text-2xl font-['Cinzel'] font-black text-[#F6AC67] mt-1">
+                <div className="text-2xl font-['Fredoka'] font-black text-[#F0C35A] mt-1">
                   {currentOutletObj?.totalVotes || 0}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Active Contestants
                 </span>
-                <div className="text-2xl font-['Cinzel'] font-black text-[#F7F0EA] mt-1">
+                <div className="text-2xl font-['Fredoka'] font-black text-[#F6F8F3] mt-1">
                   {contestants.filter((c) => c.isActive).length}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531]">
-                <span className="text-[10px] text-[#AFA39B] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29]">
+                <span className="text-[10px] text-[#A7BBA9] uppercase font-bold tracking-wider">
                   Duplicate Lock Enforced
                 </span>
                 <div className="text-sm font-bold text-emerald-400 mt-2 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  1 Vote / Identity Session
+                  1 Vote / Outlet / Session
                 </div>
               </div>
             </div>
 
             {/* Audit Log Trail */}
-            <div className="bg-[#26201E] rounded-3xl border border-[#3E3531] p-5 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-[#342D2A] mb-4">
+            <div className="bg-[#0F2218] rounded-3xl border border-[#1D3D29] p-5 shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#16301F] mb-4">
                 <div>
-                  <h4 className="font-['Cinzel'] text-sm font-bold text-[#F7F0EA] uppercase">
+                  <h4 className="font-['Fredoka'] text-sm font-bold text-[#F6F8F3] uppercase">
                     Audit Trail — {currentOutletObj?.name}
                   </h4>
-                  <p className="text-[11px] text-[#AFA39B]">
+                  <p className="text-[11px] text-[#A7BBA9]">
                     Immutable log of all cast ballots and administrative modifications.
                   </p>
                 </div>
                 <button
                   onClick={() => loadAudit(selectedOutlet)}
-                  className="px-3 py-1 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#D8B37A] hover:text-[#F6AC67] cursor-pointer"
+                  className="px-3 py-1 rounded-xl bg-[#16301F] text-xs font-semibold text-[#E2C285] hover:text-[#F0C35A] cursor-pointer"
                 >
                   Refresh
                 </button>
               </div>
 
-              <div className="divide-y divide-[#342D2A] max-h-80 overflow-y-auto">
+              <div className="divide-y divide-[#16301F] max-h-80 overflow-y-auto">
                 {auditLogs.length === 0 ? (
-                  <div className="py-6 text-center text-xs text-[#AFA39B]">No audit events logged yet.</div>
+                  <div className="py-6 text-center text-xs text-[#A7BBA9]">No audit events logged yet.</div>
                 ) : (
                   auditLogs.map((log) => (
                     <div key={log.id} className="py-2.5 flex items-start justify-between gap-4 text-xs">
@@ -1164,19 +1164,19 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                           <span
                             className={`px-2 py-0.5 rounded text-[9px] font-black uppercase font-mono ${
                               log.action === 'VOTE_CAST'
-                                ? 'bg-amber-950 text-[#F6AC67]'
+                                ? 'bg-amber-950 text-[#F0C35A]'
                                 : log.action === 'CONTESTANT_DELETED'
                                 ? 'bg-rose-950 text-rose-300'
-                                : 'bg-[#3E3531] text-[#D8B37A]'
+                                : 'bg-[#1D3D29] text-[#E2C285]'
                             }`}
                           >
                             {log.action}
                           </span>
-                          <span className="font-bold text-[#F7F0EA]">{log.actor}</span>
+                          <span className="font-bold text-[#F6F8F3]">{log.actor}</span>
                         </div>
-                        <p className="text-[#AFA39B] mt-1 text-[11px]">{log.details}</p>
+                        <p className="text-[#A7BBA9] mt-1 text-[11px]">{log.details}</p>
                       </div>
-                      <span className="text-[10px] text-[#AFA39B] font-mono flex-shrink-0">
+                      <span className="text-[10px] text-[#A7BBA9] font-mono flex-shrink-0">
                         {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                       </span>
                     </div>
@@ -1187,16 +1187,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
             {/* Super Admin Reset Helper */}
             {isSuperAdmin && (
-              <div className="p-4 rounded-2xl bg-[#2A2422] border border-[#3E3531] flex items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-[#112619] border border-[#1D3D29] flex items-center justify-between gap-4">
                 <div>
-                  <h5 className="font-bold text-xs text-[#F7F0EA]">Testing & Demo State Reset</h5>
-                  <p className="text-[11px] text-[#AFA39B]">
+                  <h5 className="font-bold text-xs text-[#F6F8F3]">Testing & Demo State Reset</h5>
+                  <p className="text-[11px] text-[#A7BBA9]">
                     Resets all 6 outlets to baseline demonstration contestants and initial votes.
                   </p>
                 </div>
                 <button
                   onClick={handleResetDemo}
-                  className="px-3.5 py-2 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] text-xs font-bold text-[#F6AC67] border border-[#F6AC67]/30 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] text-xs font-bold text-[#F0C35A] border border-[#F0C35A]/30 cursor-pointer"
                 >
                   Reset Demo State
                 </button>
@@ -1209,25 +1209,25 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
         {activeSection === 'leaderboard_qr' && (
           <main className="p-4 sm:p-6 flex-1 space-y-6">
             <div>
-              <h3 className="font-['Cinzel'] text-lg font-bold text-[#F7F0EA] tracking-wider uppercase">
+              <h3 className="font-['Fredoka'] text-lg font-bold text-[#F6F8F3] tracking-wider uppercase">
                 VENUE LEADERBOARD & QR PRINT PACKS
               </h3>
-              <p className="text-xs text-[#AFA39B] mt-1">
+              <p className="text-xs text-[#A7BBA9] mt-1">
                 Launch the stage 16:9 LED display or download printable high-resolution venue QR codes for table tents and bar counters.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 1: Guest Mobile Vote QR */}
-              <div className="p-5 rounded-3xl bg-[#26201E] border border-[#3E3531] flex flex-col justify-between">
+              <div className="p-5 rounded-3xl bg-[#0F2218] border border-[#1D3D29] flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-[#F6AC67] tracking-widest uppercase block">
+                  <span className="text-[10px] font-bold text-[#F0C35A] tracking-widest uppercase block">
                     FOR GUEST TABLE CARDS
                   </span>
-                  <h4 className="font-bold text-base text-[#F7F0EA] mt-1">
+                  <h4 className="font-bold text-base text-[#F6F8F3] mt-1">
                     Guest Voting Ballot QR
                   </h4>
-                  <p className="text-xs text-[#AFA39B] mt-1">
+                  <p className="text-xs text-[#A7BBA9] mt-1">
                     Direct link to `/vote/{selectedOutlet}`. Guests see all contestants for this outlet and cast their 1 vote.
                   </p>
                 </div>
@@ -1240,7 +1240,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         `Guest Voting QR — ${currentOutletObj?.name}`
                       )
                     }
-                    className="p-3 bg-[#F6AC67] rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
+                    className="p-3 bg-[#F0C35A] rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
                   >
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
@@ -1259,22 +1259,22 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       `Guest Voting QR — ${currentOutletObj?.name}`
                     )
                   }
-                  className="w-full py-2.5 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] text-xs font-bold text-[#D8B37A] hover:text-[#F6AC67] transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] text-xs font-bold text-[#E2C285] hover:text-[#F0C35A] transition-colors cursor-pointer"
                 >
                   Download Printable QR
                 </button>
               </div>
 
               {/* Card 2: Public Mobile Leaderboard QR */}
-              <div className="p-5 rounded-3xl bg-[#26201E] border border-[#3E3531] flex flex-col justify-between">
+              <div className="p-5 rounded-3xl bg-[#0F2218] border border-[#1D3D29] flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-[#D8B37A] tracking-widest uppercase block">
+                  <span className="text-[10px] font-bold text-[#E2C285] tracking-widest uppercase block">
                     FOR VENUE BAR & HOSTESS
                   </span>
-                  <h4 className="font-bold text-base text-[#F7F0EA] mt-1">
+                  <h4 className="font-bold text-base text-[#F6F8F3] mt-1">
                     Live Mobile Standings QR
                   </h4>
-                  <p className="text-xs text-[#AFA39B] mt-1">
+                  <p className="text-xs text-[#A7BBA9] mt-1">
                     Direct link to `/leaderboard/{selectedOutlet}`. Read-only live rankings with top 3 podium spotlight and exact vote counts.
                   </p>
                 </div>
@@ -1287,7 +1287,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         `Live Leaderboard QR — ${currentOutletObj?.name}`
                       )
                     }
-                    className="p-3 bg-[#D8B37A] rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
+                    className="p-3 bg-[#E2C285] rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
                   >
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
@@ -1306,31 +1306,31 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       `Live Leaderboard QR — ${currentOutletObj?.name}`
                     )
                   }
-                  className="w-full py-2.5 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] text-xs font-bold text-[#D8B37A] hover:text-[#F6AC67] transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] text-xs font-bold text-[#E2C285] hover:text-[#F0C35A] transition-colors cursor-pointer"
                 >
                   Download Printable QR
                 </button>
               </div>
 
               {/* Card 3: 16:9 Stage LED Display */}
-              <div className="p-5 rounded-3xl bg-[#26201E] border border-[#3E3531] flex flex-col justify-between">
+              <div className="p-5 rounded-3xl bg-[#0F2218] border border-[#1D3D29] flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-[#AFA39B] tracking-widest uppercase block">
+                  <span className="text-[10px] font-bold text-[#A7BBA9] tracking-widest uppercase block">
                     FOR VENUE AV & STAGE VJ
                   </span>
-                  <h4 className="font-bold text-base text-[#F7F0EA] mt-1">
+                  <h4 className="font-bold text-base text-[#F6F8F3] mt-1">
                     Stage 16:9 LED Display
                   </h4>
-                  <p className="text-xs text-[#AFA39B] mt-1">
+                  <p className="text-xs text-[#A7BBA9] mt-1">
                     Fullscreen 16:9 venue screen `/display/{selectedOutlet}` with top-3 podium and paginated lower grid.
                   </p>
                 </div>
 
-                <div className="my-6 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#1E1A19] border border-[#3E3531]">
-                  <span className="font-['Cinzel'] font-bold text-sm text-[#F6AC67]">
+                <div className="my-6 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#0C1C13] border border-[#1D3D29]">
+                  <span className="font-['Fredoka'] font-bold text-sm text-[#F0C35A]">
                     16:9 LED STAGE FEED
                   </span>
-                  <p className="text-[11px] text-[#AFA39B] mt-1">
+                  <p className="text-[11px] text-[#A7BBA9] mt-1">
                     Auto-updates in real time with smooth rank movement.
                   </p>
                 </div>
@@ -1339,7 +1339,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                   href={withBase(`/display/${selectedOutlet}`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 rounded-xl bg-[#F6AC67] hover:bg-[#F29D4E] text-[#211D1C] text-xs font-extrabold tracking-wider uppercase text-center transition-all cursor-pointer shadow"
+                  className="w-full py-2.5 rounded-xl bg-[#F0C35A] hover:bg-[#E0AE3E] text-[#0D1F15] text-xs font-extrabold tracking-wider uppercase text-center transition-all cursor-pointer shadow"
                 >
                   Launch Stage LED View
                 </a>
@@ -1356,11 +1356,11 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
         >
-          <div className="w-full max-w-sm bg-[#2A2422] border border-[#D8B37A]/50 rounded-3xl p-6 shadow-2xl text-center">
-            <h3 className="font-['Cinzel'] text-lg font-bold text-[#F7F0EA] uppercase mb-2">
+          <div className="w-full max-w-sm bg-[#112619] border border-[#E2C285]/50 rounded-3xl p-6 shadow-2xl text-center">
+            <h3 className="font-['Fredoka'] text-lg font-bold text-[#F6F8F3] uppercase mb-2">
               {currentOutletObj?.votingActive ? 'Close Venue Voting?' : 'Open Venue Voting?'}
             </h3>
-            <p className="text-xs text-[#AFA39B] mb-5 leading-relaxed">
+            <p className="text-xs text-[#A7BBA9] mb-5 leading-relaxed">
               {currentOutletObj?.votingActive
                 ? `Are you sure you want to CLOSE voting for ${currentOutletObj?.name}? Guests will no longer be able to cast new ballots.`
                 : `Are you sure you want to ACTIVATE voting for ${currentOutletObj?.name}? Guests will be able to cast ballots immediately.`}
@@ -1369,7 +1369,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setConfirmVotingToggle(false)}
-                className="w-1/2 py-2.5 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="w-1/2 py-2.5 rounded-xl bg-[#16301F] text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1395,16 +1395,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
         >
-          <div className="w-full max-w-lg bg-[#2A2422] border border-[#4A3F39] rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#3E3531] mb-4">
-              <h3 className="font-['Cinzel'] text-base font-bold text-[#F7F0EA] tracking-wider uppercase">
+          <div className="w-full max-w-lg bg-[#112619] border border-[#2D5A3E] rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#1D3D29] mb-4">
+              <h3 className="font-['Fredoka'] text-base font-bold text-[#F6F8F3] tracking-wider uppercase">
                 {editingContestant
                   ? `EDIT CONTESTANT ${editingContestant.numberDisplay}`
                   : `NEW CONTESTANT (#${nextNumber.toString().padStart(2, '0')})`}
               </h3>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1415,12 +1415,12 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             <form onSubmit={handleSaveContestant} noValidate className="space-y-4 text-xs">
               {/* Photo Upload & Preview with Rotate Helper */}
               <div>
-                <label className="block text-[11px] font-bold text-[#D8B37A] uppercase tracking-wider mb-2">
+                <label className="block text-[11px] font-bold text-[#E2C285] uppercase tracking-wider mb-2">
                   Contestant Photo (Portrait 3:4 or 4:5 recommended)
                 </label>
 
                 <div className="flex flex-col sm:flex-row gap-4 items-center">
-                  <div className="relative w-32 h-40 rounded-2xl overflow-hidden bg-[#1D1817] border border-[#4A3F39] flex items-center justify-center flex-shrink-0">
+                  <div className="relative w-32 h-40 rounded-2xl overflow-hidden bg-[#0B1A12] border border-[#2D5A3E] flex items-center justify-center flex-shrink-0">
                     {formImageUrl ? (
                       <img
                         src={mediaUrl(formImageUrl)}
@@ -1433,7 +1433,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         }}
                       />
                     ) : (
-                      <span className="text-[10px] text-[#AFA39B] text-center px-2">
+                      <span className="text-[10px] text-[#A7BBA9] text-center px-2">
                         No photo selected
                       </span>
                     )}
@@ -1453,7 +1453,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isUploading}
-                        className="py-2 px-3 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] border border-[#4A3F39] text-[#F7F0EA] font-semibold cursor-pointer"
+                        className="py-2 px-3 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] border border-[#2D5A3E] text-[#F6F8F3] font-semibold cursor-pointer"
                       >
                         {isUploading ? 'Uploading...' : 'Upload From Phone / PC'}
                       </button>
@@ -1462,7 +1462,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         <button
                           type="button"
                           onClick={handleRotatePhoto}
-                          className="py-2 px-3 rounded-xl bg-[#342D2A] hover:bg-[#3E3531] border border-[#4A3F39] text-[#D8B37A] font-semibold flex items-center gap-1.5 cursor-pointer"
+                          className="py-2 px-3 rounded-xl bg-[#16301F] hover:bg-[#1D3D29] border border-[#2D5A3E] text-[#E2C285] font-semibold flex items-center gap-1.5 cursor-pointer"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -1472,7 +1472,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       )}
                     </div>
 
-                    <p className="text-[11px] text-[#AFA39B]">
+                    <p className="text-[11px] text-[#A7BBA9]">
                       Or provide an image URL / Upload path:
                     </p>
                     <input
@@ -1480,7 +1480,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       placeholder="https://... or /uploads/..."
                       value={formImageUrl}
                       onChange={(e) => setFormImageUrl(e.target.value)}
-                      className="w-full bg-[#1D1817] border border-[#4A3F39] rounded-xl p-2 text-xs text-[#F7F0EA] focus:outline-none focus:border-[#D8B37A]"
+                      className="w-full bg-[#0B1A12] border border-[#2D5A3E] rounded-xl p-2 text-xs text-[#F6F8F3] focus:outline-none focus:border-[#E2C285]"
                     />
                   </div>
                 </div>
@@ -1489,7 +1489,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               {/* Name, Instagram & Phone Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#D8B37A] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-[#E2C285] uppercase tracking-wider mb-1">
                     Contestant Name / Nickname *
                   </label>
                   <input
@@ -1498,12 +1498,12 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                     placeholder="e.g. Jessica 'Siren'"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full bg-[#1D1817] border border-[#4A3F39] rounded-xl p-2.5 text-xs text-[#F7F0EA] focus:outline-none focus:border-[#D8B37A]"
+                    className="w-full bg-[#0B1A12] border border-[#2D5A3E] rounded-xl p-2.5 text-xs text-[#F6F8F3] focus:outline-none focus:border-[#E2C285]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#D8B37A] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-[#E2C285] uppercase tracking-wider mb-1">
                     Akun Instagram / Nama IG (@...) *
                   </label>
                   <div className="relative">
@@ -1513,16 +1513,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                       placeholder="e.g. @jessica_siren"
                       value={formCostume}
                       onChange={(e) => setFormCostume(e.target.value)}
-                      className="w-full bg-[#1D1817] border border-[#4A3F39] rounded-xl p-2.5 text-xs text-[#F7F0EA] focus:outline-none focus:border-[#D8B37A]"
+                      className="w-full bg-[#0B1A12] border border-[#2D5A3E] rounded-xl p-2.5 text-xs text-[#F6F8F3] focus:outline-none focus:border-[#E2C285]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Dedicated Internal Phone Number Field */}
-              <div className="p-3 rounded-2xl bg-[#211D1C] border border-[#3E3531]">
+              <div className="p-3 rounded-2xl bg-[#0D1F15] border border-[#1D3D29]">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <label className="block text-[11px] font-bold text-[#D8B37A] uppercase tracking-wider">
+                  <label className="block text-[11px] font-bold text-[#E2C285] uppercase tracking-wider">
                     Nomor Telepon / WhatsApp (Khusus Data Internal)
                   </label>
                   <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-800/80 px-2 py-0.5 rounded-full">
@@ -1534,24 +1534,24 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                   placeholder="e.g. 0812-3456-7890"
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
-                  className="w-full bg-[#171413] border border-[#4A3F39] rounded-xl p-2.5 text-xs text-[#F7F0EA] focus:outline-none focus:border-[#D8B37A]"
+                  className="w-full bg-[#08140D] border border-[#2D5A3E] rounded-xl p-2.5 text-xs text-[#F6F8F3] focus:outline-none focus:border-[#E2C285]"
                 />
-                <p className="text-[10px] text-[#AFA39B] mt-1.5 leading-tight">
-                  Nomor telepon ini tersimpan aman di backend staff saja untuk pendataan pemenang hadiah dan verifikasi internal, <strong className="text-[#D8B37A]">tidak akan pernah ditampilkan</strong> kepada publik voting maupun layar LED panggung.
+                <p className="text-[10px] text-[#A7BBA9] mt-1.5 leading-tight">
+                  Nomor telepon ini tersimpan aman di backend staff saja untuk pendataan pemenang hadiah dan verifikasi internal, <strong className="text-[#E2C285]">tidak akan pernah ditampilkan</strong> kepada publik voting maupun layar LED panggung.
                 </p>
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-[11px] font-bold text-[#D8B37A] uppercase tracking-wider mb-1">
-                  Costume Details / Background (Optional)
+                <label className="block text-[11px] font-bold text-[#E2C285] uppercase tracking-wider mb-1">
+                  Talent Details / Background (Optional)
                 </label>
                 <textarea
                   rows={2}
                   placeholder="Notes about craftsmanship, design inspiration..."
                   value={formDesc}
                   onChange={(e) => setFormDesc(e.target.value)}
-                  className="w-full bg-[#1D1817] border border-[#4A3F39] rounded-xl p-2 text-xs text-[#F7F0EA] focus:outline-none focus:border-[#D8B37A]"
+                  className="w-full bg-[#0B1A12] border border-[#2D5A3E] rounded-xl p-2 text-xs text-[#F6F8F3] focus:outline-none focus:border-[#E2C285]"
                 />
               </div>
 
@@ -1562,20 +1562,20 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                     type="checkbox"
                     checked={formConsent}
                     onChange={(e) => setFormConsent(e.target.checked)}
-                    className="mt-0.5 rounded accent-[#F6AC67]"
+                    className="mt-0.5 rounded accent-[#F0C35A]"
                   />
-                  <span className="text-[11px] text-[#AFA39B] leading-tight">
-                    I confirm that the contestant has consented to photography and public display on Black Owl Halloween voting boards.
+                  <span className="text-[11px] text-[#A7BBA9] leading-tight">
+                    I confirm that the contestant has consented to photography and public display on Kids Got Talent Christmas voting boards.
                   </span>
                 </label>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#3E3531]">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#1D3D29]">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="py-2.5 px-4 rounded-xl text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                  className="py-2.5 px-4 rounded-xl text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1583,7 +1583,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="py-2.5 px-5 rounded-xl bg-[#F6AC67] hover:bg-[#F29D4E] text-[#211D1C] text-xs font-extrabold tracking-wider uppercase shadow cursor-pointer disabled:opacity-50"
+                  className="py-2.5 px-5 rounded-xl bg-[#F0C35A] hover:bg-[#E0AE3E] text-[#0D1F15] text-xs font-extrabold tracking-wider uppercase shadow cursor-pointer disabled:opacity-50"
                 >
                   {editingContestant ? 'Save Changes' : 'Register Contestant'}
                 </button>
@@ -1600,17 +1600,17 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
         >
-          <div className="w-full max-w-sm bg-[#2A2422] border border-rose-900/60 rounded-3xl p-5 shadow-2xl text-center">
+          <div className="w-full max-w-sm bg-[#112619] border border-rose-900/60 rounded-3xl p-5 shadow-2xl text-center">
             <div className="w-12 h-12 rounded-full bg-rose-950/80 border border-rose-600 text-rose-400 mx-auto flex items-center justify-center mb-3">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
 
-            <h3 className="font-['Cinzel'] text-base font-bold text-[#F7F0EA] uppercase mb-1">
+            <h3 className="font-['Fredoka'] text-base font-bold text-[#F6F8F3] uppercase mb-1">
               Delete Contestant?
             </h3>
-            <p className="text-xs text-[#AFA39B] mb-4">
+            <p className="text-xs text-[#A7BBA9] mb-4">
               Are you sure you want to permanently remove {contestantToDelete.numberDisplay} - {contestantToDelete.name}?
               This action will be recorded in the audit log.
             </p>
@@ -1618,7 +1618,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setContestantToDelete(null)}
-                className="w-1/2 py-2.5 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="w-1/2 py-2.5 rounded-xl bg-[#16301F] text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1640,17 +1640,17 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
         >
-          <div className="w-full max-w-sm bg-[#2A2422] border border-rose-900/60 rounded-3xl p-5 shadow-2xl text-center">
+          <div className="w-full max-w-sm bg-[#112619] border border-rose-900/60 rounded-3xl p-5 shadow-2xl text-center">
             <div className="w-12 h-12 rounded-full bg-rose-950/80 border border-rose-600 text-rose-400 mx-auto flex items-center justify-center mb-3">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
 
-            <h3 className="font-['Cinzel'] text-base font-bold text-[#F7F0EA] uppercase mb-1">
+            <h3 className="font-['Fredoka'] text-base font-bold text-[#F6F8F3] uppercase mb-1">
               Delete {selectedContestantIds.size} Contestant{selectedContestantIds.size > 1 ? 's' : ''}?
             </h3>
-            <p className="text-xs text-[#AFA39B] mb-4">
+            <p className="text-xs text-[#A7BBA9] mb-4">
               Are you sure you want to permanently delete {selectedContestantIds.size} selected contestant(s) from {currentOutletObj?.name || selectedOutlet}? This action will be recorded in the audit log.
             </p>
 
@@ -1658,7 +1658,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               <button
                 type="button"
                 onClick={() => setIsConfirmBulkDeleteOpen(false)}
-                className="w-1/2 py-2.5 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="w-1/2 py-2.5 rounded-xl bg-[#16301F] text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1682,25 +1682,25 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
         >
-          <div className="w-full max-w-sm bg-[#2A2422] border border-amber-600/60 rounded-3xl p-5 shadow-2xl text-center">
+          <div className="w-full max-w-sm bg-[#112619] border border-amber-600/60 rounded-3xl p-5 shadow-2xl text-center">
             <div className="w-12 h-12 rounded-full bg-amber-950/80 border border-amber-600 text-amber-400 mx-auto flex items-center justify-center mb-3">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
 
-            <h3 className="font-['Cinzel'] text-base font-bold text-[#F7F0EA] uppercase mb-1">
+            <h3 className="font-['Fredoka'] text-base font-bold text-[#F6F8F3] uppercase mb-1">
               Reset {selectedOutlet} to 0?
             </h3>
-            <p className="text-xs text-[#AFA39B] mb-4">
-              This will permanently delete all registered contestants for <strong className="text-[#F6AC67]">{currentOutletObj?.name || selectedOutlet}</strong> and reset the total votes to <strong className="text-[#F6AC67]">0</strong>. The venue will be ready to start completely fresh.
+            <p className="text-xs text-[#A7BBA9] mb-4">
+              This will permanently delete all registered contestants for <strong className="text-[#F0C35A]">{currentOutletObj?.name || selectedOutlet}</strong> and reset the total votes to <strong className="text-[#F0C35A]">0</strong>. The venue will be ready to start completely fresh.
             </p>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsResetOutletModalOpen(false)}
-                className="w-1/2 py-2.5 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="w-1/2 py-2.5 rounded-xl bg-[#16301F] text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1708,7 +1708,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                 type="button"
                 disabled={isResettingOutlet}
                 onClick={handleResetCurrentOutlet}
-                className="w-1/2 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-[#211D1C] text-xs font-black uppercase tracking-wider shadow cursor-pointer disabled:opacity-50"
+                className="w-1/2 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-[#0D1F15] text-xs font-black uppercase tracking-wider shadow cursor-pointer disabled:opacity-50"
               >
                 {isResettingOutlet ? 'Resetting...' : 'Yes, Reset to 0'}
               </button>
@@ -1724,16 +1724,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in"
         >
-          <div className="w-full max-w-sm bg-[#342D2A] border border-[#D8B37A]/50 rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center">
-            <h3 className="font-['Cinzel'] text-base font-bold text-[#F7F0EA] uppercase mb-1">
+          <div className="w-full max-w-sm bg-[#16301F] border border-[#E2C285]/50 rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center">
+            <h3 className="font-['Fredoka'] text-base font-bold text-[#F6F8F3] uppercase mb-1">
               {qrModalTitle}
             </h3>
-            <p className="text-xs text-[#D8B37A] font-mono break-all mb-4 px-2">
+            <p className="text-xs text-[#E2C285] font-mono break-all mb-4 px-2">
               {qrModalUrl}
             </p>
 
             {generatedQrDataUrl && (
-              <div className="p-3 bg-[#F6AC67] rounded-2xl shadow-xl mb-4">
+              <div className="p-3 bg-[#F0C35A] rounded-2xl shadow-xl mb-4">
                 <img
                   src={generatedQrDataUrl}
                   alt="QR Code"
@@ -1747,14 +1747,14 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                 <a
                   href={generatedQrDataUrl}
                   download={`black-owl-${selectedOutlet}-qr.png`}
-                  className="w-full py-2.5 rounded-xl bg-[#F6AC67] text-[#211D1C] font-black text-xs uppercase tracking-wider shadow text-center cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#F0C35A] text-[#0D1F15] font-black text-xs uppercase tracking-wider shadow text-center cursor-pointer"
                 >
                   Download High-Res PNG
                 </a>
               )}
               <button
                 onClick={() => setQrModalUrl(null)}
-                className="w-full py-2 rounded-xl text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="w-full py-2 rounded-xl text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Close
               </button>
@@ -1770,23 +1770,23 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in"
         >
-          <div className="w-full max-w-2xl max-h-[90vh] bg-[#26201E] border border-[#D8B37A]/40 rounded-3xl p-6 shadow-2xl flex flex-col overflow-hidden">
+          <div className="w-full max-w-2xl max-h-[90vh] bg-[#0F2218] border border-[#E2C285]/40 rounded-3xl p-6 shadow-2xl flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#342D2A]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#16301F]">
               <div>
-                <h3 className="font-['Cinzel'] text-lg font-bold text-[#F7F0EA] tracking-wide flex items-center gap-2">
-                  <svg className="w-5 h-5 text-[#F6AC67]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <h3 className="font-['Fredoka'] text-lg font-bold text-[#F6F8F3] tracking-wide flex items-center gap-2">
+                  <svg className="w-5 h-5 text-[#F0C35A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
                   Authorized Staff & Admins
                 </h3>
-                <p className="text-xs text-[#AFA39B] mt-0.5">
+                <p className="text-xs text-[#A7BBA9] mt-0.5">
                   Invite staff members by email and assign Super Admin or Outlet Admin permissions.
                 </p>
               </div>
               <button
                 onClick={() => setIsStaffModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#342D2A] text-[#AFA39B] hover:text-[#F7F0EA] hover:bg-[#4A3F39] flex items-center justify-center text-sm font-bold transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#16301F] text-[#A7BBA9] hover:text-[#F6F8F3] hover:bg-[#2D5A3E] flex items-center justify-center text-sm font-bold transition-colors cursor-pointer"
               >
                 ✕
               </button>
@@ -1795,14 +1795,14 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             {/* Content (Scrollable) */}
             <div className="flex-1 overflow-y-auto py-4 space-y-6 pr-1">
               {/* Form: Add New Admin */}
-              <div className="p-4 rounded-2xl bg-[#342D2A] border border-[#4A3F39]/60">
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#F6AC67] mb-3">
+              <div className="p-4 rounded-2xl bg-[#16301F] border border-[#2D5A3E]/60">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#F0C35A] mb-3">
                   + Add New Authorized Staff
                 </h4>
                 <form onSubmit={handleAddStaff} className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] text-[#AFA39B] uppercase font-bold block mb-1">
+                      <label className="text-[10px] text-[#A7BBA9] uppercase font-bold block mb-1">
                         Full Name
                       </label>
                       <input
@@ -1810,12 +1810,12 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         placeholder="e.g. Alex Pratama"
                         value={newStaffName}
                         onChange={(e) => setNewStaffName(e.target.value)}
-                        className="w-full bg-[#211D1C] text-xs text-[#F7F0EA] rounded-xl px-3 py-2 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                        className="w-full bg-[#0D1F15] text-xs text-[#F6F8F3] rounded-xl px-3 py-2 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                         required
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-[#AFA39B] uppercase font-bold block mb-1">
+                      <label className="text-[10px] text-[#A7BBA9] uppercase font-bold block mb-1">
                         Email Address
                       </label>
                       <input
@@ -1823,7 +1823,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         placeholder="e.g. alex@blackowl.id"
                         value={newStaffEmail}
                         onChange={(e) => setNewStaffEmail(e.target.value)}
-                        className="w-full bg-[#211D1C] text-xs text-[#F7F0EA] rounded-xl px-3 py-2 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                        className="w-full bg-[#0D1F15] text-xs text-[#F6F8F3] rounded-xl px-3 py-2 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                         required
                       />
                     </div>
@@ -1831,13 +1831,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] text-[#AFA39B] uppercase font-bold block mb-1">
+                      <label className="text-[10px] text-[#A7BBA9] uppercase font-bold block mb-1">
                         Role
                       </label>
                       <select
                         value={newStaffRole}
                         onChange={(e) => setNewStaffRole(e.target.value as any)}
-                        className="w-full bg-[#211D1C] text-xs text-[#F7F0EA] rounded-xl px-3 py-2 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                        className="w-full bg-[#0D1F15] text-xs text-[#F6F8F3] rounded-xl px-3 py-2 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                       >
                         <option value="OUTLET_ADMIN">Outlet Admin (Single Outlet)</option>
                         <option value="SUPER_ADMIN">Super Admin (All 6 Outlets)</option>
@@ -1846,13 +1846,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                     {newStaffRole === 'OUTLET_ADMIN' && (
                       <div>
-                        <label className="text-[10px] text-[#AFA39B] uppercase font-bold block mb-1">
+                        <label className="text-[10px] text-[#A7BBA9] uppercase font-bold block mb-1">
                           Assigned Outlet
                         </label>
                         <select
                           value={newStaffOutlet}
                           onChange={(e) => setNewStaffOutlet(e.target.value as any)}
-                          className="w-full bg-[#211D1C] text-xs text-[#F7F0EA] rounded-xl px-3 py-2 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                          className="w-full bg-[#0D1F15] text-xs text-[#F6F8F3] rounded-xl px-3 py-2 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                         >
                           {outlets.map((o) => (
                             <option key={o.code} value={o.code}>
@@ -1866,19 +1866,19 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="text-[10px] text-[#AFA39B] uppercase font-bold">
+                      <label className="text-[10px] text-[#A7BBA9] uppercase font-bold">
                         Custom Security PIN / Password (Optional)
                       </label>
-                      <span className="text-[10px] text-[#D8B37A]">Default: 2026</span>
+                      <span className="text-[10px] text-[#E2C285]">Default: 2026</span>
                     </div>
                     <input
                       type="text"
                       placeholder="e.g. 8821 or budi789 (leave blank to use default 2026)"
                       value={newStaffPin}
                       onChange={(e) => setNewStaffPin(e.target.value)}
-                      className="w-full bg-[#211D1C] text-xs text-[#F7F0EA] rounded-xl px-3 py-2 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                      className="w-full bg-[#0D1F15] text-xs text-[#F6F8F3] rounded-xl px-3 py-2 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                     />
-                    <p className="text-[10px] text-[#AFA39B]/70 mt-1">
+                    <p className="text-[10px] text-[#A7BBA9]/70 mt-1">
                       Beri PIN/password khusus untuk staff ini (misal Budi), atau kosongkan untuk memakai default 2026.
                     </p>
                   </div>
@@ -1886,7 +1886,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                   <button
                     type="submit"
                     disabled={isAddingStaff}
-                    className="w-full py-2.5 rounded-xl bg-[#F6AC67] hover:bg-[#e6984e] text-[#211D1C] font-black text-xs uppercase tracking-wider transition-colors shadow flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 rounded-xl bg-[#F0C35A] hover:bg-[#D6A23A] text-[#0D1F15] font-black text-xs uppercase tracking-wider transition-colors shadow flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isAddingStaff ? 'Adding...' : 'Grant Admin Access'}
                   </button>
@@ -1895,7 +1895,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
               {/* List: Existing Authorized Staff */}
               <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#AFA39B] mb-2 px-1">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#A7BBA9] mb-2 px-1">
                   Active Authorized Staff ({allowedStaff.length})
                 </h4>
                 <div className="space-y-2">
@@ -1905,30 +1905,30 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                     return (
                       <div
                         key={staff.email}
-                        className="p-3 rounded-2xl bg-[#342D2A]/60 border border-[#4A3F39]/50 flex flex-col gap-2"
+                        className="p-3 rounded-2xl bg-[#16301F]/60 border border-[#2D5A3E]/50 flex flex-col gap-2"
                       >
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-bold text-xs text-[#F7F0EA]">{staff.name}</span>
+                              <span className="font-bold text-xs text-[#F6F8F3]">{staff.name}</span>
                               <span
                                 className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider border ${
                                   staff.role === 'SUPER_ADMIN'
-                                    ? 'bg-[#F6AC67]/20 text-[#F6AC67] border-[#F6AC67]/40'
-                                    : 'bg-[#D8B37A]/20 text-[#D8B37A] border-[#D8B37A]/40'
+                                    ? 'bg-[#F0C35A]/20 text-[#F0C35A] border-[#F0C35A]/40'
+                                    : 'bg-[#E2C285]/20 text-[#E2C285] border-[#E2C285]/40'
                                 }`}
                               >
                                 {staff.role === 'SUPER_ADMIN' ? 'Super Admin' : `Admin (${staff.assignedOutlet})`}
                               </span>
                             </div>
-                            <span className="text-[11px] text-[#AFA39B] font-mono block truncate">
+                            <span className="text-[11px] text-[#A7BBA9] font-mono block truncate">
                               {staff.email}
                             </span>
                           </div>
 
                           <div>
                             {isOwner ? (
-                              <span className="text-[10px] text-[#D8B37A] font-semibold uppercase px-2 py-1">
+                              <span className="text-[10px] text-[#E2C285] font-semibold uppercase px-2 py-1">
                                 Owner
                               </span>
                             ) : (
@@ -1944,8 +1944,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
                         {/* PIN Display & Edit */}
                         {isEditingThisPin ? (
-                          <div className="mt-1 p-2.5 rounded-xl bg-[#211D1C] border border-[#F6AC67]/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <span className="text-[10px] text-[#D8B37A] font-bold uppercase whitespace-nowrap">
+                          <div className="mt-1 p-2.5 rounded-xl bg-[#0D1F15] border border-[#F0C35A]/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <span className="text-[10px] text-[#E2C285] font-bold uppercase whitespace-nowrap">
                               New PIN:
                             </span>
                             <input
@@ -1953,30 +1953,30 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                               value={editingPinValue}
                               onChange={(e) => setEditingPinValue(e.target.value)}
                               placeholder="e.g. 8821 (or blank for default 2026)"
-                              className="flex-1 bg-[#1A1615] text-xs text-[#F7F0EA] rounded-lg px-2.5 py-1.5 border border-[#4A3F39] focus:outline-none focus:border-[#F6AC67]"
+                              className="flex-1 bg-[#0C1C13] text-xs text-[#F6F8F3] rounded-lg px-2.5 py-1.5 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A]"
                             />
                             <div className="flex items-center gap-1.5 justify-end">
                               <button
                                 type="button"
                                 disabled={isSavingPin}
                                 onClick={() => handleSavePin(staff.email)}
-                                className="px-2.5 py-1 rounded-lg bg-[#F6AC67] hover:bg-[#e6984e] text-[#211D1C] font-bold text-[10px] uppercase cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-[#F0C35A] hover:bg-[#D6A23A] text-[#0D1F15] font-bold text-[10px] uppercase cursor-pointer"
                               >
                                 {isSavingPin ? 'Saving...' : 'Save'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditingPinEmail(null)}
-                                className="px-2 py-1 rounded-lg bg-[#342D2A] text-[#AFA39B] hover:text-[#F7F0EA] text-[10px] cursor-pointer"
+                                className="px-2 py-1 rounded-lg bg-[#16301F] text-[#A7BBA9] hover:text-[#F6F8F3] text-[10px] cursor-pointer"
                               >
                                 Cancel
                               </button>
                             </div>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-2 pt-1 border-t border-[#4A3F39]/40">
-                            <span className="text-[10px] text-[#AFA39B]">Login PIN:</span>
-                            <code className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#211D1C] text-[#F6AC67] border border-[#4A3F39]/60 font-bold">
+                          <div className="flex items-center gap-2 pt-1 border-t border-[#2D5A3E]/40">
+                            <span className="text-[10px] text-[#A7BBA9]">Login PIN:</span>
+                            <code className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0D1F15] text-[#F0C35A] border border-[#2D5A3E]/60 font-bold">
                               {staff.pin ? staff.pin : '2026 (Default)'}
                             </code>
                             <button
@@ -1984,7 +1984,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                                 setEditingPinEmail(staff.email);
                                 setEditingPinValue(staff.pin || '');
                               }}
-                              className="text-[10px] text-[#D8B37A] hover:text-[#f8b678] underline cursor-pointer ml-1"
+                              className="text-[10px] text-[#E2C285] hover:text-[#F5D27A] underline cursor-pointer ml-1"
                             >
                               Edit PIN
                             </button>
@@ -1998,10 +1998,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[#342D2A] flex justify-end">
+            <div className="pt-3 border-t border-[#16301F] flex justify-end">
               <button
                 onClick={() => setIsStaffModalOpen(false)}
-                className="px-5 py-2 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#AFA39B] hover:text-[#F7F0EA] cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#16301F] text-xs font-semibold text-[#A7BBA9] hover:text-[#F6F8F3] cursor-pointer"
               >
                 Close
               </button>
