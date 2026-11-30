@@ -1,19 +1,10 @@
 import type { Outlet, OutletCode, Contestant, AuditLogEntry, StaffUser } from '../types/index.ts';
 import { apiUrl } from './basePath.ts';
 
+// Staff auth is a signed HttpOnly session cookie set by /api/admin/login;
+// the browser sends it automatically on same-origin requests.
 function getStaffHeaders(): Record<string, string> {
-  let email = '';
-  try {
-    const saved = localStorage.getItem('bo_admin_user');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed?.email) email = parsed.email;
-    }
-  } catch {}
-  return {
-    'Content-Type': 'application/json',
-    ...(email ? { 'x-staff-email': email } : {}),
-  };
+  return { 'Content-Type': 'application/json' };
 }
 
 export async function fetchSession(): Promise<{
@@ -381,7 +372,6 @@ export async function bulkDeleteContestants(
 
 export async function fetchStaffConfig(): Promise<{
   allowedStaff: StaffUser[];
-  superAdminEmail: string;
 }> {
   const res = await fetch(apiUrl('/api/admin/staff'));
   if (!res.ok) throw new Error('Failed to fetch staff list');
@@ -457,3 +447,14 @@ export async function loginStaff(
   return res.json();
 }
 
+/** Current staff session from the server cookie, or null if not signed in / expired. */
+export async function fetchStaffSession(): Promise<StaffUser | null> {
+  const res = await fetch(apiUrl('/api/admin/me'));
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.user ?? null;
+}
+
+export async function logoutStaff(): Promise<void> {
+  await fetch(apiUrl('/api/admin/logout'), { method: 'POST' }).catch(() => {});
+}

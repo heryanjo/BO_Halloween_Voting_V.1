@@ -15,6 +15,8 @@ import {
   uploadContestantPhoto,
   resetDemoData,
   fetchStaffConfig,
+  fetchStaffSession,
+  logoutStaff,
   addStaffMember,
   updateStaffPin,
   removeStaffMember,
@@ -95,18 +97,34 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
   const [editingPinEmail, setEditingPinEmail] = useState<string | null>(null);
   const [editingPinValue, setEditingPinValue] = useState<string>('');
   const [isSavingPin, setIsSavingPin] = useState(false);
-  const [customLoginEmail, setCustomLoginEmail] = useState('');
-  const [isCustomLoginOpen, setIsCustomLoginOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // The server cookie is the source of truth: drop a saved user whose session is gone.
   useEffect(() => {
-    fetchStaffConfig()
-      .then((res) => {
-        setAllowedStaff(res.allowedStaff);
-      })
-      .catch(console.error);
+    fetchStaffSession().then((sessionUser) => {
+      if (!sessionUser) {
+        localStorage.removeItem('bo_admin_user');
+        setCurrentUser(null);
+      } else {
+        setCurrentUser(sessionUser);
+        localStorage.setItem('bo_admin_user', JSON.stringify(sessionUser));
+      }
+    });
+  }, []);
 
+  // Staff allowlist (with PINs) is Super Admin only
+  useEffect(() => {
+    if (currentUser?.role !== 'SUPER_ADMIN') {
+      setAllowedStaff([]);
+      return;
+    }
+    fetchStaffConfig()
+      .then((res) => setAllowedStaff(res.allowedStaff))
+      .catch(console.error);
+  }, [currentUser?.email, currentUser?.role]);
+
+  useEffect(() => {
     fetchOutlets()
       .then((res) => {
         setOutlets(res);
@@ -137,28 +155,20 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
   };
 
   useEffect(() => {
+    if (!currentUser) return; // wait for a signed-in session, then (re)load
     loadContestants(selectedOutlet);
     if (activeSection === 'voting_control') {
       loadAudit(selectedOutlet);
     }
-  }, [selectedOutlet, activeSection]);
+  }, [selectedOutlet, activeSection, currentUser?.email]);
 
   const showToast = (message: string, type: 'success' | 'error') => {
     setNotification({ message, type });
     setTimeout(() => setNotification(null), 4000);
   };
 
-  // Staff switch (simulates authentication with allowlist check)
-  const handleSwitchStaff = (user: StaffUser) => {
-    setCurrentUser(user);
-    localStorage.setItem('bo_admin_user', JSON.stringify(user));
-    if (user.role === 'OUTLET_ADMIN' && user.assignedOutlet) {
-      setSelectedOutlet(user.assignedOutlet);
-    }
-    showToast(`Signed in as ${user.name} (${user.role})`, 'success');
-  };
-
   const handleLogout = () => {
+    logoutStaff();
     localStorage.removeItem('bo_admin_user');
     setCurrentUser(null);
     showToast('Signed out of Admin Portal', 'success');
@@ -450,25 +460,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
       setAllowedStaff(res.allowedStaff);
       showToast(`Revoked access for ${email}`, 'success');
       if (currentUser.email.toLowerCase() === email.toLowerCase()) {
-        const fallback = res.allowedStaff.find((s) => s.role === 'SUPER_ADMIN') || res.allowedStaff[0];
-        if (fallback) handleSwitchStaff(fallback);
+        handleLogout();
       }
     } catch (err: any) {
       showToast(err.message || 'Failed to remove staff', 'error');
-    }
-  };
-
-  const handleCustomLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    const emailToFind = customLoginEmail.trim().toLowerCase();
-    const found = allowedStaff.find((s) => s.email.toLowerCase() === emailToFind);
-    if (found) {
-      handleSwitchStaff(found);
-      setIsCustomLoginOpen(false);
-      setCustomLoginEmail('');
-      showToast(`Signed in as ${found.name}`, 'success');
-    } else {
-      showToast(`${customLoginEmail} is not on the authorized staff allowlist.`, 'error');
     }
   };
 
@@ -555,28 +550,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
               </button>
             </div>
 
-            {/* Staff Role Switcher for Testing / Permissions Checking */}
             <div className="mt-3 pt-2 border-t border-[#2D5A3E]/60">
-              <label htmlFor="staff-role-switcher" className="text-[9px] text-[#A7BBA9] uppercase block mb-1">
-                Simulate Authorized Staff:
-              </label>
-              <select
-                id="staff-role-switcher"
-                aria-label="Simulate Authorized Staff"
-                className="w-full bg-[#0D1F15] text-[11px] text-[#F6F8F3] rounded-lg p-1.5 border border-[#2D5A3E] focus:outline-none"
-                value={currentUser.email}
-                onChange={(e) => {
-                  const target = allowedStaff.find((s) => s.email === e.target.value);
-                  if (target) handleSwitchStaff(target);
-                }}
-              >
-                {allowedStaff.map((staff) => (
-                  <option key={staff.email} value={staff.email}>
-                    {staff.name} ({staff.role === 'SUPER_ADMIN' ? 'Super Admin' : staff.assignedOutlet})
-                  </option>
-                ))}
-              </select>
-
               {/* Super Admin: Manage Staff Allowlist Button */}
               {isSuperAdmin && (
                 <button
@@ -590,33 +564,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                 </button>
               )}
 
-              {/* Login with specific email toggle */}
-              <button
-                type="button"
-                onClick={() => setIsCustomLoginOpen(!isCustomLoginOpen)}
-                className="mt-2 w-full text-center text-[10px] text-[#A7BBA9] hover:text-[#E2C285] transition-colors cursor-pointer block"
-              >
-                {isCustomLoginOpen ? '▲ Close Email Login' : '▼ Sign In with another email'}
-              </button>
-
-              {isCustomLoginOpen && (
-                <form onSubmit={handleCustomLogin} className="mt-2 pt-2 border-t border-[#2D5A3E]/60">
-                  <input
-                    type="email"
-                    placeholder="staff@blackowl.id"
-                    value={customLoginEmail}
-                    onChange={(e) => setCustomLoginEmail(e.target.value)}
-                    className="w-full bg-[#0D1F15] text-[11px] text-[#F6F8F3] rounded-lg p-1.5 border border-[#2D5A3E] focus:outline-none focus:border-[#F0C35A] mb-1.5"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    className="w-full py-1 rounded-lg bg-[#E2C285] text-[#0D1F15] font-bold text-[10px] uppercase tracking-wider hover:bg-[#F0C35A] transition-colors cursor-pointer"
-                  >
-                    Authenticate Email
-                  </button>
-                </form>
-              )}
             </div>
           </div>
 

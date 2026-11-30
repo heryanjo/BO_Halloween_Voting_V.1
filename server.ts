@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
@@ -16,13 +17,46 @@ import {
   updateStaffPin,
   getStaffUsersList,
 } from './src/server/votingEngine.ts';
-import type { OutletCode } from './src/types/index.ts';
+import type { OutletCode, StaffUser } from './src/types/index.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const COOKIE_SECRET = process.env.COOKIE_SECRET || 'black-owl-halloween-signed-secret-2026';
+const STAFF_COOKIE = 'kgt_staff';
+const STAFF_SESSION_MS = 12 * 60 * 60 * 1000; // 12 hours
+
+// Cookie-signing secret. Never fall back to a value that is published in the repo:
+// use COOKIE_SECRET from the environment, else a random one persisted in data/ (gitignored).
+function loadCookieSecret(): string {
+  if (process.env.COOKIE_SECRET) return process.env.COOKIE_SECRET;
+  const file = path.join(process.cwd(), 'data', '.cookie-secret');
+  try {
+    const existing = fs.readFileSync(file, 'utf-8').trim();
+    if (existing.length >= 32) return existing;
+  } catch {}
+  const generated = crypto.randomBytes(48).toString('hex');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, generated, { encoding: 'utf-8', mode: 0o600 });
+  return generated;
+}
+const COOKIE_SECRET = loadCookieSecret();
+
+// Master PIN comes only from the environment. No hard-coded PIN exists in the code.
+const ADMIN_PIN = (process.env.ADMIN_PIN || '').trim();
+if (!ADMIN_PIN) {
+  console.warn('[security] ADMIN_PIN is not set: only staff with a personal PIN can sign in.');
+}
+
+// Brute-force protection for the PIN login: max 8 failed attempts per IP per 15 minutes.
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILS = 8;
+const loginFailures = new Map<string, { count: number; resetAt: number }>();
+
+function publicStaff(staff: StaffUser): StaffUser {
+  const { pin: _pin, ...rest } = staff;
+  return rest;
+}
 const RAW_BASE = process.env.BASE_PATH ?? '/halloween';
 const BASE_PATH = RAW_BASE === '/' ? '' : RAW_BASE.replace(/\/$/, '');
 const UPLOADS_DIR = path.join(__dirname, 'public', 'uploads');
@@ -58,6 +92,8 @@ const upload = multer({
 
 async function startServer() {
   const app = express();
+  // Behind nginx on the same host: take the client IP from X-Forwarded-For (used by the login limiter).
+  app.set('trust proxy', 'loopback');
 
   // Strip mount path so /halloween/api/... is handled as /api/...
   if (BASE_PATH) {
@@ -98,13 +134,28 @@ async function startServer() {
     next();
   };
 
+  const staffCookieOptions = (req: Request) => ({
+    httpOnly: true,
+    secure: req.secure || req.headers['x-forwarded-proto'] === 'https',
+    sameSite: 'strict' as const,
+    signed: true,
+    path: BASE_PATH || '/',
+  });
+
+  // Staff identity comes ONLY from the signed session cookie issued by /api/admin/login
+  // (after a correct PIN). Headers, query params and body fields are ignored.
+  const getSessionEmail = (req: Request): string | null => {
+    const raw = req.signedCookies?.[STAFF_COOKIE];
+    if (typeof raw !== 'string') return null;
+    const [email, expiresAt] = raw.split('|');
+    if (!email || !expiresAt || Date.now() > Number(expiresAt)) return null;
+    return email;
+  };
+
   // Helper middleware to verify admin role
   const checkAdminAccess = (getOutlet?: (req: Request) => OutletCode | undefined) => {
     return (req: Request, res: Response, next: NextFunction) => {
-      const email =
-        (req.headers['x-staff-email'] as string) ||
-        (req.query.staffEmail as string) ||
-        req.body?.staffEmail;
+      const email = getSessionEmail(req);
 
       if (!email) {
         res.status(401).json({ error: 'Unauthorized: Staff authentication required. Please sign in.' });
@@ -119,6 +170,10 @@ async function startServer() {
         return;
       }
       (req as any).staffUser = auth.user;
+      // Audit-log "actor" is always the signed-in staff member, never a client-supplied name.
+      if (req.body && typeof req.body === 'object') {
+        req.body.actor = auth.user?.name || email;
+      }
       next();
     };
   };
@@ -309,7 +364,7 @@ async function startServer() {
   });
 
   // 7. Photo Upload Endpoint
-  app.post('/api/upload', upload.single('photo'), (req: Request, res: Response) => {
+  app.post('/api/upload', checkAdminAccess(), upload.single('photo'), (req: Request, res: Response) => {
     if (!req.file) {
       res.status(400).json({ error: 'No photo uploaded or unsupported file format' });
       return;
@@ -325,6 +380,22 @@ async function startServer() {
 
   // 8. Staff / Admin Endpoints with Role Checks
   app.post('/api/admin/login', (req: Request, res: Response) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const failures = loginFailures.get(ip);
+    if (failures && now < failures.resetAt && failures.count >= LOGIN_MAX_FAILS) {
+      res.status(429).json({ error: 'Too many failed sign-in attempts. Please wait 15 minutes.' });
+      return;
+    }
+    const recordFailure = () => {
+      const current = loginFailures.get(ip);
+      if (!current || now > current.resetAt) {
+        loginFailures.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+      } else {
+        current.count += 1;
+      }
+    };
+
     const { email, pin } = req.body || {};
     if (!email || typeof email !== 'string') {
       res.status(400).json({ error: 'Staff email is required.' });
@@ -332,44 +403,51 @@ async function startServer() {
     }
     const normalized = email.toLowerCase().trim();
     const staff = STAFF_USERS[normalized];
-    if (!staff) {
-      res.status(403).json({
-        error: `Email "${normalized}" is not on the authorized Black Owl staff allowlist. Access denied.`,
-      });
-      return;
-    }
-
-    // Security PIN / Password check:
-    // If a staff user has a personalized PIN configured, verify against it.
-    // Otherwise fallback to standard default '2026' or master system PIN.
     const enteredPin = pin ? String(pin).trim() : '';
-    const masterPins = ['BLACKOWL2026', process.env.ADMIN_PIN].filter(Boolean) as string[];
 
-    let isPinValid = false;
-    if (staff.pin && staff.pin.trim().length > 0) {
-      isPinValid = enteredPin === staff.pin.trim() || masterPins.includes(enteredPin);
-    } else {
-      const validPins = ['2026', ...masterPins];
-      isPinValid = validPins.includes(enteredPin);
-    }
+    // Valid PIN = the staff member's personal PIN, or the master ADMIN_PIN from the environment.
+    const personalPin = staff?.pin?.trim() || '';
+    const isPinValid =
+      Boolean(staff) &&
+      enteredPin.length > 0 &&
+      ((personalPin.length > 0 && enteredPin === personalPin) || (ADMIN_PIN.length > 0 && enteredPin === ADMIN_PIN));
 
     if (!isPinValid) {
-      res.status(401).json({ error: 'Incorrect Security PIN / Password.' });
+      recordFailure();
+      // Same message for unknown email and wrong PIN, so the allowlist cannot be probed.
+      res.status(401).json({ error: 'Incorrect email or Security PIN.' });
       return;
     }
 
+    loginFailures.delete(ip);
+    res.cookie(STAFF_COOKIE, `${staff.email.toLowerCase()}|${now + STAFF_SESSION_MS}`, {
+      ...staffCookieOptions(req),
+      maxAge: STAFF_SESSION_MS,
+    });
     res.json({
       success: true,
-      user: staff,
+      user: publicStaff(staff),
       message: `Signed in successfully as ${staff.name}`,
     });
   });
 
-  app.get('/api/admin/staff', (_req: Request, res: Response) => {
-    res.json({
-      allowedStaff: getStaffUsersList(),
-      superAdminEmail: 'heryanjojo@gmail.com',
-    });
+  app.post('/api/admin/logout', (req: Request, res: Response) => {
+    res.clearCookie(STAFF_COOKIE, staffCookieOptions(req));
+    res.json({ success: true });
+  });
+
+  // Who is signed in (used by the admin page to restore or drop a saved session)
+  app.get('/api/admin/me', checkAdminAccess(), (req: Request, res: Response) => {
+    res.json({ user: publicStaff((req as any).staffUser) });
+  });
+
+  // Staff allowlist incl. PINs: Super Admin only
+  app.get('/api/admin/staff', checkAdminAccess(), (req: Request, res: Response) => {
+    if ((req as any).staffUser?.role !== 'SUPER_ADMIN') {
+      res.status(403).json({ error: 'Only Super Admins can view the staff list.' });
+      return;
+    }
+    res.json({ allowedStaff: getStaffUsersList() });
   });
 
   // Add new staff / admin (Super Admin only)
@@ -631,7 +709,12 @@ async function startServer() {
     '/api/admin/audit-logs',
     checkAdminAccess((req) => (req.query.outletCode as string)?.toUpperCase() as OutletCode),
     (req: Request, res: Response) => {
-      const outletCode = req.query.outletCode as OutletCode | undefined;
+      const staffUser = (req as any).staffUser as StaffUser;
+      // Outlet admins only ever see their own outlet's log
+      const outletCode =
+        staffUser.role === 'OUTLET_ADMIN'
+          ? staffUser.assignedOutlet
+          : ((req.query.outletCode as string)?.toUpperCase() as OutletCode | undefined);
       const logs = votingEngine.getAuditLogs(outletCode);
       res.json(logs);
     }

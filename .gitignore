@@ -8,4 +8,5 @@ coverage/
 !.env.example
 
 data/database.json
+data/.cookie-secret
 /public/uploads
