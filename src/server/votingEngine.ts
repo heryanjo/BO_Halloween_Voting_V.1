@@ -181,17 +181,8 @@ export function getStaffUsersList(): StaffUser[] {
   return Object.values(STAFF_USERS);
 }
 
-// Premium royalty-free Halloween portrait assets for demo seeding
-const SEED_PHOTOS = [
-  'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80', // Vampire skull elegance
-  'https://images.unsplash.com/photo-1603775020644-eb8decd79994?auto=format&fit=crop&w=800&q=80', // Gothic sorceress
-  'https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?auto=format&fit=crop&w=800&q=80', // Elegant Phantom
-  'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=800&q=80', // Baroque masquerade gentleman
-  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80', // Cyberpunk siren
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80', // Venetian witch
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80', // Steampunk warlock
-  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80', // Blood sovereign
-];
+// Local placeholder illustrations for demo seeding
+const SEED_PHOTOS = [1, 2, 3, 4, 5, 6].map((n) => `/assets/kgt/demo-${n}.svg`);
 
 export class VotingEngine {
   private outlets: Map<OutletCode, Outlet> = new Map();
@@ -305,12 +296,12 @@ export class VotingEngine {
 
     // Realistic contestants for each outlet with IG handles and phone numbers
     const templates = [
-      { name: 'Valentina Valois', ig: '@valentinavalois', phone: '0812-9843-1101', votes: 42 },
-      { name: 'Kaelen Thorne', ig: '@kaelenthorne', phone: '0813-8821-4402', votes: 38 },
-      { name: 'Aurelia Vance', ig: '@aureliavance', phone: '0811-7729-3303', votes: 31 },
-      { name: 'Dante Moretti', ig: '@dantemoretti', phone: '0818-4455-6604', votes: 27 },
-      { name: 'Seraphina Roux', ig: '@seraphinaroux', phone: '0821-3322-1105', votes: 23 },
-      { name: 'Marcus Sterling', ig: '@marcussterling', phone: '0857-1122-3306', votes: 19 },
+      { name: 'Alya Putri', ig: '@demo.peserta1', phone: '0800-0000-0001', votes: 42 },
+      { name: 'Bima Pratama', ig: '@demo.peserta2', phone: '0800-0000-0002', votes: 38 },
+      { name: 'Citra Lestari', ig: '@demo.peserta3', phone: '0800-0000-0003', votes: 31 },
+      { name: 'Dafa Ramadhan', ig: '@demo.peserta4', phone: '0800-0000-0004', votes: 27 },
+      { name: 'Elena Wijaya', ig: '@demo.peserta5', phone: '0800-0000-0005', votes: 23 },
+      { name: 'Farrel Santoso', ig: '@demo.peserta6', phone: '0800-0000-0006', votes: 19 },
     ];
 
     let photoIdx = 0;
@@ -332,7 +323,7 @@ export class VotingEngine {
           costume: tmpl.ig,
           instagram: tmpl.ig,
           phoneNumber: tmpl.phone,
-          description: `Contestant for Black Owl Halloween Night at ${this.outlets.get(outletCode)?.name}.`,
+          description: `Demo contestant for Kids Got Talent at ${this.outlets.get(outletCode)?.name}.`,
           imageUrl: SEED_PHOTOS[photoIdx % SEED_PHOTOS.length],
           votes: voteCount,
           isActive: true,

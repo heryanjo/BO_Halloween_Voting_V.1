@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#16301F"/>
+  <circle cx="200" cy="215" r="150" fill="#1D3D29"/>
+  <path d="M70 500c0-100 58-160 130-160s130 60 130 160z" fill="#C8303C"/>
+  <circle cx="200" cy="245" r="85" fill="#F1C9A5"/>
+  <circle cx="170" cy="245" r="8" fill="#2B1D14"/>
+  <circle cx="230" cy="245" r="8" fill="#2B1D14"/>
+  <path d="M165 280q35 30 70 0" stroke="#2B1D14" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M115 195C125 100 215 70 290 130l30 75-45-30-5 22z" fill="#C8303C"/>
+  <rect x="108" y="178" width="184" height="32" rx="16" fill="#F6F8F3"/>
+  <circle cx="320" cy="208" r="22" fill="#F6F8F3"/>
+  <text x="200" y="465" font-family="sans-serif" font-size="34" font-weight="700" fill="#F6F8F3" text-anchor="middle">DEMO 1</text>
+</svg>

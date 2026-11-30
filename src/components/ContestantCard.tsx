@@ -49,7 +49,7 @@ export const ContestantCard: React.FC<ContestantCardProps> = ({
           onError={(e) => {
             // Fallback placeholder image if network failure
             (e.currentTarget as HTMLImageElement).src =
-              'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+              mediaUrl('/assets/kgt/placeholder.svg');
           }}
         />
 

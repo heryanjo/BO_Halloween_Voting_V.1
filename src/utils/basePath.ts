@@ -1,9 +1,9 @@
-/** App mount path, e.g. `/halloween`. Empty string means site root. */
+/** App mount path, e.g. `/kgt`. Empty string means site root. */
 export const BASE_PATH = String(import.meta.env.BASE_URL || '/')
   .replace(/\/$/, '')
   .replace(/\/index\.html$/, '');
 
-/** Prefix an absolute app path with the base (e.g. `/vote/BOPIK` → `/halloween/vote/BOPIK`). */
+/** Prefix an absolute app path with the base (e.g. `/vote/BOPIK` → `/kgt/vote/BOPIK`). */
 export function withBase(path: string): string {
   if (!path.startsWith('/')) return path;
   if (!BASE_PATH) return path;
