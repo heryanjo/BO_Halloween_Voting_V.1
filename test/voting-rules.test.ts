@@ -61,27 +61,52 @@ test('VotingEngine: Duplicate vote from same voting identity is rejected', async
   assert.equal(third.code, 'DUPLICATE_VOTE');
 });
 
-test('VotingEngine: Voter cannot vote in a different outlet in the same event', async () => {
+test('VotingEngine: Voter gets one ballot per outlet (can vote once in each outlet)', async () => {
   const engine = new VotingEngine({ inMemory: true });
   const pikContestant = engine.getContestants('BOPIK')[0];
   const scbdContestant = engine.getContestants('BOSCBD')[0];
+  const voterId = 'traveling-guest-session-444';
 
-  // Vote in PIK
-  const pikVote = await engine.castVote({
-    voterId: 'traveling-guest-session-444',
-    outletCode: 'BOPIK',
-    contestantId: pikContestant.id,
-  });
+  const pikVote = await engine.castVote({ voterId, outletCode: 'BOPIK', contestantId: pikContestant.id });
   assert.equal(pikVote.success, true);
 
-  // Attempt vote in SCBD in same event
-  const scbdVote = await engine.castVote({
-    voterId: 'traveling-guest-session-444',
-    outletCode: 'BOSCBD',
-    contestantId: scbdContestant.id,
+  // A different outlet is a separate ballot
+  const scbdVote = await engine.castVote({ voterId, outletCode: 'BOSCBD', contestantId: scbdContestant.id });
+  assert.equal(scbdVote.success, true);
+
+  // But a second vote in the same outlet is still rejected
+  const pikAgain = await engine.castVote({ voterId, outletCode: 'BOPIK', contestantId: pikContestant.id });
+  assert.equal(pikAgain.success, false);
+  assert.equal(pikAgain.code, 'DUPLICATE_VOTE');
+
+  assert.equal(engine.getVoterStatus(voterId, 'BOPIK').hasVoted, true);
+  assert.equal(engine.getVoterStatus(voterId, 'BOSCBD').hasVoted, true);
+  assert.equal(engine.getVoterStatus(voterId, 'BOKG').hasVoted, false);
+});
+
+test('VotingEngine: Resetting an outlet lets voters vote there again, other outlets untouched', async () => {
+  const engine = new VotingEngine({ inMemory: true });
+  const voterId = 'reset-guest-session-555';
+  const pik = engine.getContestants('BOPIK')[0];
+  const scbd = engine.getContestants('BOSCBD')[0];
+
+  assert.equal((await engine.castVote({ voterId, outletCode: 'BOPIK', contestantId: pik.id })).success, true);
+  assert.equal((await engine.castVote({ voterId, outletCode: 'BOSCBD', contestantId: scbd.id })).success, true);
+
+  engine.resetOutlet('BOPIK', 'TEST');
+  assert.equal(engine.getVoterStatus(voterId, 'BOPIK').hasVoted, false);
+  assert.equal(engine.getVoterStatus(voterId, 'BOSCBD').hasVoted, true);
+
+  const fresh = engine.addContestant({
+    outletCode: 'BOPIK',
+    name: 'After Reset',
+    costume: 'kid',
+    imageUrl: 'https://example.com/x.jpg',
+    hasConsented: true,
+    actor: 'TEST',
   });
-  assert.equal(scbdVote.success, false);
-  assert.equal(scbdVote.code, 'DUPLICATE_VOTE');
+  const again = await engine.castVote({ voterId, outletCode: 'BOPIK', contestantId: fresh.id });
+  assert.equal(again.success, true);
 });
 
 test('VotingEngine: Simultaneous race-condition votes result in exactly one accepted vote', async () => {

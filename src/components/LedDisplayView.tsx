@@ -45,8 +45,8 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
       margin: 1,
       width: 260,
       color: {
-        dark: '#211D1C',
-        light: '#F6AC67',
+        dark: '#0D1F15',
+        light: '#F0C35A',
       },
     })
       .then(setQrDataUrl)
@@ -122,10 +122,10 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
   return (
     <div
       onDoubleClick={handleDoubleTap}
-      className="relative w-screen min-h-screen bg-[#171413] text-[#F7F0EA] flex flex-col justify-between overflow-hidden selection:bg-transparent cursor-default font-['Inter',sans-serif]"
+      className="relative w-screen kgt-bg min-h-screen text-[#F6F8F3] flex flex-col justify-between overflow-hidden selection:bg-transparent cursor-default font-['Inter',sans-serif]"
     >
       {/* Background Cinematic Aura */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] h-[450px] bg-gradient-to-b from-[#D8B37A]/12 via-[#F6AC67]/6 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] h-[450px] bg-gradient-to-b from-[#E2C285]/12 via-[#F0C35A]/6 to-transparent blur-3xl pointer-events-none" />
 
       {/* Top Reconnecting Alert Banner */}
       {!isConnected && (
@@ -139,33 +139,33 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
       )}
 
       {/* 1. Cinematic Header Bar */}
-      <header className="relative z-10 px-8 py-5 border-b border-[#342D2A]/90 bg-[#1D1918]/80 backdrop-blur-md flex items-center justify-between">
+      <header className="relative z-10 px-8 py-5 border-b border-[#16301F]/90 bg-[#0B1A12]/80 backdrop-blur-md flex items-center justify-between">
         {/* Left: Brand Identity */}
         <div className="flex items-center gap-5">
           <img
-            src={mediaUrl("/assets/aistudio/BO_LOGO_cc0ca4aa.png")}
-            alt="Black Owl"
-            className="w-16 h-16 object-contain drop-shadow-[0_0_20px_rgba(216,179,122,0.45)]"
+            src={mediaUrl("/assets/kgt/kgt-logo.png")}
+            alt="Kids Got Talent"
+            className="h-20 w-auto object-contain drop-shadow-[0_0_20px_rgba(226,194,133,0.45)]"
           />
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="font-['Cinzel'] tracking-[0.25em] text-3xl font-black text-[#F7F0EA] uppercase">
-                BEST COSTUME
+              <h1 className="font-['Fredoka'] tracking-[0.25em] text-3xl font-black text-[#F6F8F3] uppercase">
+                CHRISTMAS VOTE
               </h1>
-              <span className="w-2 h-2 rounded-full bg-[#D8B37A]"></span>
-              <span className="font-['Cinzel'] text-2xl font-bold text-[#D8B37A] tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#E2C285]"></span>
+              <span className="font-['Fredoka'] text-2xl font-bold text-[#E2C285] tracking-wider uppercase">
                 {outlet?.name || outletCode}
               </span>
             </div>
-            <p className="text-xs font-bold tracking-[0.35em] text-[#F6AC67] uppercase mt-0.5">
-              HALLOWEEN NIGHT • LIVE LEADERBOARD
+            <p className="text-xs font-bold tracking-[0.35em] text-[#F0C35A] uppercase mt-0.5">
+              KIDS GOT TALENT • LIVE LEADERBOARD
             </p>
           </div>
         </div>
 
         {/* Right: Metrics & Live Status */}
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#2A2422] border border-[#4A3F39]">
+          <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#112619] border border-[#2D5A3E]">
             <span
               className={`w-3 h-3 rounded-full ${
                 isConnected ? 'bg-emerald-400 animate-ping' : 'bg-rose-500'
@@ -178,16 +178,16 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
             >
               {isConnected ? 'LIVE FEED' : 'RECONNECTING'}
             </span>
-            <span className="text-xs text-[#AFA39B] ml-2 font-mono">
+            <span className="text-xs text-[#A7BBA9] ml-2 font-mono">
               {lastUpdated || '--:--:--'}
             </span>
           </div>
 
-          <div className="px-6 py-2.5 rounded-2xl bg-[#342D2A] border border-[#D8B37A]/50 shadow-xl text-right">
-            <span className="text-[10px] font-bold text-[#AFA39B] uppercase tracking-wider block">
+          <div className="px-6 py-2.5 rounded-2xl bg-[#16301F] border border-[#E2C285]/50 shadow-xl text-right">
+            <span className="text-[10px] font-bold text-[#A7BBA9] uppercase tracking-wider block">
               TOTAL EVENT VOTES
             </span>
-            <span className="font-['Cinzel'] text-2xl font-black text-[#F6AC67]">
+            <span className="font-['Fredoka'] text-2xl font-black text-[#F0C35A]">
               {totalVotes.toLocaleString()}
             </span>
           </div>
@@ -203,7 +203,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
             {second ? (
               <div className="flex flex-col items-center text-center transition-all duration-500">
                 <div className="relative mb-3 group">
-                  <div className="w-44 h-60 xl:w-48 xl:h-64 rounded-3xl overflow-hidden bg-[#27211F] border-2 border-[#AFA39B] shadow-2xl">
+                  <div className="w-44 h-60 xl:w-48 xl:h-64 rounded-3xl overflow-hidden bg-[#10241A] border-2 border-[#A7BBA9] shadow-2xl">
                     <img
                       src={mediaUrl(second.imageUrl)}
                       alt={second.name}
@@ -215,28 +215,28 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                     />
                   </div>
                   {/* Rank Crown Pill */}
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#AFA39B] text-[#211D1C] font-black text-xs uppercase tracking-wider shadow-lg border border-[#E0D8D3]">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A7BBA9] text-[#0D1F15] font-black text-xs uppercase tracking-wider shadow-lg border border-[#DCE5DD]">
                     #2 PLACE
                   </div>
                 </div>
 
-                <div className="w-full bg-[#2A2422]/95 border border-[#4A3F39] rounded-2xl p-3.5 shadow-xl">
-                  <span className="font-['Cinzel'] text-xs font-bold text-[#D8B37A]">
+                <div className="w-full bg-[#112619]/95 border border-[#2D5A3E] rounded-2xl p-3.5 shadow-xl">
+                  <span className="font-['Fredoka'] text-xs font-bold text-[#E2C285]">
                     {second.numberDisplay}
                   </span>
-                  <h3 className="font-bold text-lg text-[#F7F0EA] truncate mt-0.5">
+                  <h3 className="font-bold text-lg text-[#F6F8F3] truncate mt-0.5">
                     {second.name}
                   </h3>
-                  <p className="text-xs text-[#F6AC67] truncate font-medium mt-0.5">
+                  <p className="text-xs text-[#F0C35A] truncate font-medium mt-0.5">
                     {second.instagram || (second.costume?.startsWith('@') ? second.costume : `@${second.costume}`)}
                   </p>
-                  <div className="mt-2.5 py-1.5 px-4 rounded-xl bg-[#342D2A] border border-[#4A3F39] text-[#F6AC67] font-['Cinzel'] font-black text-base lg:text-lg shadow">
+                  <div className="mt-2.5 py-1.5 px-4 rounded-xl bg-[#16301F] border border-[#2D5A3E] text-[#F0C35A] font-['Fredoka'] font-black text-base lg:text-lg shadow">
                     {second.votes} {second.votes === 1 ? 'VOTE' : 'VOTES'}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="h-60 flex items-center justify-center text-xs text-[#AFA39B]">
+              <div className="h-60 flex items-center justify-center text-xs text-[#A7BBA9]">
                 Awaiting 2nd contender...
               </div>
             )}
@@ -245,7 +245,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
             {first ? (
               <div className="flex flex-col items-center text-center -translate-y-3 transition-all duration-500">
                 {/* 1st Place Champion Badge */}
-                <div className="mb-2.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D8B37A] via-[#F6AC67] to-[#D8B37A] text-[#211D1C] text-xs font-black uppercase tracking-widest shadow-[0_0_25px_rgba(216,179,122,0.6)]">
+                <div className="mb-2.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#E2C285] via-[#F0C35A] to-[#E2C285] text-[#0D1F15] text-xs font-black uppercase tracking-widest shadow-[0_0_25px_rgba(226,194,133,0.6)]">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                   </svg>
@@ -253,7 +253,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                 </div>
 
                 <div className="relative mb-3 group">
-                  <div className="w-56 h-76 xl:w-60 xl:h-80 rounded-3xl overflow-hidden bg-[#27211F] border-4 border-[#D8B37A] shadow-[0_0_40px_rgba(216,179,122,0.45)]">
+                  <div className="w-56 h-76 xl:w-60 xl:h-80 rounded-3xl overflow-hidden bg-[#10241A] border-4 border-[#E2C285] shadow-[0_0_40px_rgba(226,194,133,0.45)]">
                     <img
                       src={mediaUrl(first.imageUrl)}
                       alt={first.name}
@@ -266,23 +266,23 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                   </div>
                 </div>
 
-                <div className="w-full bg-[#342D2A] border-2 border-[#D8B37A] rounded-2xl p-4 shadow-2xl">
-                  <span className="font-['Cinzel'] text-sm font-extrabold text-[#D8B37A]">
+                <div className="w-full bg-[#16301F] border-2 border-[#E2C285] rounded-2xl p-4 shadow-2xl">
+                  <span className="font-['Fredoka'] text-sm font-extrabold text-[#E2C285]">
                     {first.numberDisplay}
                   </span>
-                  <h3 className="font-extrabold text-xl lg:text-2xl text-[#F7F0EA] truncate mt-0.5">
+                  <h3 className="font-extrabold text-xl lg:text-2xl text-[#F6F8F3] truncate mt-0.5">
                     {first.name}
                   </h3>
-                  <p className="text-sm text-[#F6AC67] truncate font-semibold mt-0.5">
+                  <p className="text-sm text-[#F0C35A] truncate font-semibold mt-0.5">
                     {first.instagram || (first.costume?.startsWith('@') ? first.costume : `@${first.costume}`)}
                   </p>
-                  <div className="mt-2.5 py-2 px-5 rounded-xl bg-[#211D1C] border border-[#D8B37A]/60 text-[#F6AC67] font-['Cinzel'] font-black text-xl lg:text-2xl shadow-inner">
+                  <div className="mt-2.5 py-2 px-5 rounded-xl bg-[#0D1F15] border border-[#E2C285]/60 text-[#F0C35A] font-['Fredoka'] font-black text-xl lg:text-2xl shadow-inner">
                     {first.votes} {first.votes === 1 ? 'VOTE' : 'VOTES'}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="h-76 flex items-center justify-center text-xs text-[#AFA39B]">
+              <div className="h-76 flex items-center justify-center text-xs text-[#A7BBA9]">
                 Awaiting leader...
               </div>
             )}
@@ -291,7 +291,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
             {third ? (
               <div className="flex flex-col items-center text-center transition-all duration-500">
                 <div className="relative mb-3 group">
-                  <div className="w-44 h-60 xl:w-48 xl:h-64 rounded-3xl overflow-hidden bg-[#27211F] border-2 border-[#C87D4A] shadow-2xl">
+                  <div className="w-44 h-60 xl:w-48 xl:h-64 rounded-3xl overflow-hidden bg-[#10241A] border-2 border-[#C8303C] shadow-2xl">
                     <img
                       src={mediaUrl(third.imageUrl)}
                       alt={third.name}
@@ -303,28 +303,28 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                     />
                   </div>
                   {/* Rank Crown Pill */}
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#C87D4A] text-[#211D1C] font-black text-xs uppercase tracking-wider shadow-lg border border-[#F6AC67]">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#C8303C] text-[#0D1F15] font-black text-xs uppercase tracking-wider shadow-lg border border-[#F0C35A]">
                     #3 PLACE
                   </div>
                 </div>
 
-                <div className="w-full bg-[#2A2422]/95 border border-[#4A3F39] rounded-2xl p-3.5 shadow-xl">
-                  <span className="font-['Cinzel'] text-xs font-bold text-[#D8B37A]">
+                <div className="w-full bg-[#112619]/95 border border-[#2D5A3E] rounded-2xl p-3.5 shadow-xl">
+                  <span className="font-['Fredoka'] text-xs font-bold text-[#E2C285]">
                     {third.numberDisplay}
                   </span>
-                  <h3 className="font-bold text-lg text-[#F7F0EA] truncate mt-0.5">
+                  <h3 className="font-bold text-lg text-[#F6F8F3] truncate mt-0.5">
                     {third.name}
                   </h3>
-                  <p className="text-xs text-[#F6AC67] truncate font-medium mt-0.5">
+                  <p className="text-xs text-[#F0C35A] truncate font-medium mt-0.5">
                     {third.instagram || (third.costume?.startsWith('@') ? third.costume : `@${third.costume}`)}
                   </p>
-                  <div className="mt-2.5 py-1.5 px-4 rounded-xl bg-[#342D2A] border border-[#4A3F39] text-[#F6AC67] font-['Cinzel'] font-black text-base lg:text-lg shadow">
+                  <div className="mt-2.5 py-1.5 px-4 rounded-xl bg-[#16301F] border border-[#2D5A3E] text-[#F0C35A] font-['Fredoka'] font-black text-base lg:text-lg shadow">
                     {third.votes} {third.votes === 1 ? 'VOTE' : 'VOTES'}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="h-60 flex items-center justify-center text-xs text-[#AFA39B]">
+              <div className="h-60 flex items-center justify-center text-xs text-[#A7BBA9]">
                 Awaiting 3rd contender...
               </div>
             )}
@@ -332,16 +332,16 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
         </section>
 
         {/* SECTION B: BELOW PODIUM — #4 ONWARD READABLE GRID + AUTO-PAGINATION + TABLE QR */}
-        <section className="bg-[#211D1C]/90 rounded-3xl border border-[#342D2A] p-4 lg:p-5 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-5">
+        <section className="bg-[#0D1F15]/90 rounded-3xl border border-[#16301F] p-4 lg:p-5 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Left: Paginated Lower Rankings (#4 Onward) */}
           <div className="flex-1 w-full">
             <div className="flex items-center justify-between mb-3 px-1">
               <div className="flex items-center gap-3">
-                <h3 className="font-['Cinzel'] text-xs font-bold text-[#D8B37A] tracking-[0.25em] uppercase">
+                <h3 className="font-['Fredoka'] text-xs font-bold text-[#E2C285] tracking-[0.25em] uppercase">
                   CURRENT RUNNERS-UP
                 </h3>
                 {totalPages > 1 && (
-                  <span className="text-[11px] font-bold text-[#AFA39B] bg-[#2A2422] px-2.5 py-0.5 rounded-full border border-[#4A3F39]">
+                  <span className="text-[11px] font-bold text-[#A7BBA9] bg-[#112619] px-2.5 py-0.5 rounded-full border border-[#2D5A3E]">
                     Page {currentPage + 1} of {totalPages}
                   </span>
                 )}
@@ -354,7 +354,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                     <span
                       key={idx}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        idx === currentPage ? 'w-6 bg-[#F6AC67]' : 'w-2 bg-[#4A3F39]'
+                        idx === currentPage ? 'w-6 bg-[#F0C35A]' : 'w-2 bg-[#2D5A3E]'
                       }`}
                     />
                   ))}
@@ -365,17 +365,17 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
             {/* Cards Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full">
               {displayedLowerContestants.length === 0 ? (
-                <div className="col-span-full py-6 text-center text-xs text-[#AFA39B]">
+                <div className="col-span-full py-6 text-center text-xs text-[#A7BBA9]">
                   No additional contestants registered yet.
                 </div>
               ) : (
                 displayedLowerContestants.map((c) => (
                   <div
                     key={c.id}
-                    className="p-3 rounded-2xl bg-[#2A2422] border border-[#3E3531] flex items-center gap-3 shadow-lg hover:border-[#D8B37A]/40 transition-all"
+                    className="p-3 rounded-2xl bg-[#112619] border border-[#1D3D29] flex items-center gap-3 shadow-lg hover:border-[#E2C285]/40 transition-all"
                   >
                     {/* Rank */}
-                    <div className="w-7 text-center font-['Cinzel'] font-black text-sm text-[#AFA39B] flex-shrink-0">
+                    <div className="w-7 text-center font-['Fredoka'] font-black text-sm text-[#A7BBA9] flex-shrink-0">
                       #{c.rank}
                     </div>
 
@@ -383,7 +383,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                     <img
                       src={mediaUrl(c.imageUrl)}
                       alt={c.name}
-                      className="w-12 h-14 rounded-xl object-cover object-top bg-[#1D1918] flex-shrink-0"
+                      className="w-12 h-14 rounded-xl object-cover object-top bg-[#0B1A12] flex-shrink-0"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
                           'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
@@ -392,16 +392,16 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
 
                     {/* Info */}
                     <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-['Cinzel'] font-bold text-[#D8B37A]">
+                      <span className="text-[10px] font-['Fredoka'] font-bold text-[#E2C285]">
                         {c.numberDisplay}
                       </span>
-                      <h4 className="font-bold text-xs sm:text-sm text-[#F7F0EA] truncate">
+                      <h4 className="font-bold text-xs sm:text-sm text-[#F6F8F3] truncate">
                         {c.name}
                       </h4>
-                      <p className="text-[11px] text-[#F6AC67] truncate font-medium mt-0.5">
+                      <p className="text-[11px] text-[#F0C35A] truncate font-medium mt-0.5">
                         {c.instagram || (c.costume?.startsWith('@') ? c.costume : `@${c.costume}`)}
                       </p>
-                      <div className="mt-1 font-['Cinzel'] font-bold text-xs text-[#F6AC67]">
+                      <div className="mt-1 font-['Fredoka'] font-bold text-xs text-[#F0C35A]">
                         {c.votes} {c.votes === 1 ? 'vote' : 'votes'}
                       </div>
                     </div>
@@ -412,21 +412,21 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
           </div>
 
           {/* Right: Table Scan QR Code Widget */}
-          <div className="flex-shrink-0 bg-gradient-to-r from-[#2A2422] to-[#342D2A] rounded-2xl border border-[#D8B37A]/40 p-3.5 flex items-center gap-4 shadow-xl">
+          <div className="flex-shrink-0 bg-gradient-to-r from-[#112619] to-[#16301F] rounded-2xl border border-[#E2C285]/40 p-3.5 flex items-center gap-4 shadow-xl">
             <div className="space-y-1 max-w-[210px]">
-              <span className="text-[9px] font-black text-[#F6AC67] tracking-widest uppercase block">
+              <span className="text-[9px] font-black text-[#F0C35A] tracking-widest uppercase block">
                 LIVE BALLOT OPEN
               </span>
-              <h4 className="font-['Cinzel'] text-xs font-bold text-[#F7F0EA] uppercase leading-tight">
+              <h4 className="font-['Fredoka'] text-xs font-bold text-[#F6F8F3] uppercase leading-tight">
                 SCAN TO VOTE FROM YOUR TABLE
               </h4>
-              <p className="text-[10px] text-[#AFA39B] leading-tight">
+              <p className="text-[10px] text-[#A7BBA9] leading-tight">
                 Scan with any phone camera to vote for your favorite costume.
               </p>
             </div>
 
             {qrDataUrl && (
-              <div className="p-1.5 rounded-xl bg-[#F6AC67] shadow-lg">
+              <div className="p-1.5 rounded-xl bg-[#F0C35A] shadow-lg">
                 <img
                   src={qrDataUrl}
                   alt={`Vote QR for ${outletCode}`}
@@ -439,8 +439,8 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
       </main>
 
       {/* 3. Footer Branding */}
-      <footer className="relative z-10 px-8 py-3 border-t border-[#342D2A]/80 bg-[#171413] flex items-center justify-between text-xs text-[#AFA39B]">
-        <span>BLACK OWL INDONESIA • OFFICIAL HALLOWEEN SYSTEM</span>
+      <footer className="relative z-10 px-8 py-3 border-t border-[#16301F]/80 bg-[#08140D] flex items-center justify-between text-xs text-[#A7BBA9]">
+        <span>KIDS GOT TALENT • CHRISTMAS 2026 • BLACK OWL INDONESIA</span>
         <span className="font-mono text-[11px]">Press 'F' for Venue Fullscreen</span>
       </footer>
     </div>

@@ -120,11 +120,17 @@ export default function App() {
       setContestants(outletRes.contestants);
       setLeaderboard(lbRes.leaderboard);
 
+      // Server is the source of truth for this outlet's ballot. After an admin
+      // reset the vote record is gone, so the guest can vote again.
       if (outletRes.voterStatus.hasVoted) {
         setHasVoted(true);
         setVotedContestantId(outletRes.voterStatus.votedContestantId);
         const match = outletRes.contestants.find((c) => c.id === outletRes.voterStatus.votedContestantId);
-        if (match) setVotedContestant(match);
+        setVotedContestant(match || null);
+      } else {
+        setHasVoted(false);
+        setVotedContestantId(undefined);
+        setVotedContestant(null);
       }
     } catch (err: any) {
       console.error('Error loading guest view:', err);
@@ -221,7 +227,7 @@ export default function App() {
 
   // 4. Guest Mobile Route (/vote/:outletCode or /leaderboard/:outletCode)
   return (
-    <div className="min-h-screen bg-[#211D1C] text-[#F7F0EA] flex flex-col justify-between selection:bg-[#F6AC67]/30">
+    <div className="kgt-bg min-h-screen text-[#F6F8F3] flex flex-col justify-between selection:bg-[#F0C35A]/30">
       {/* Offline warning banner */}
       {isOffline && (
         <div className="bg-rose-950 text-rose-200 text-xs px-4 py-2 text-center border-b border-rose-800 flex items-center justify-center gap-2">
@@ -250,11 +256,11 @@ export default function App() {
             {/* Voting Closed Notice Banner */}
             {!outlet.votingActive && (
               <div className="max-w-md mx-auto w-full px-4 pt-3">
-                <div className="p-3 rounded-2xl bg-[#342D2A] border border-[#F6AC67]/30 text-center">
-                  <span className="font-['Cinzel'] font-bold text-xs text-[#F6AC67] tracking-wider uppercase block">
+                <div className="p-3 rounded-2xl bg-[#16301F] border border-[#F0C35A]/30 text-center">
+                  <span className="font-['Fredoka'] font-bold text-xs text-[#F0C35A] tracking-wider uppercase block">
                     VOTING IS CURRENTLY CLOSED
                   </span>
-                  <p className="text-[11px] text-[#AFA39B] mt-0.5">
+                  <p className="text-[11px] text-[#A7BBA9] mt-0.5">
                     Official ballot collection is paused. You can still inspect contestants and watch the live leaderboard!
                   </p>
                 </div>
@@ -266,22 +272,22 @@ export default function App() {
               <main className="max-w-md mx-auto w-full px-3 sm:px-4 py-4 flex-1">
                 {isLoading ? (
                   <div className="py-20 text-center space-y-3">
-                    <div className="w-8 h-8 mx-auto border-2 border-[#D8B37A] border-t-transparent rounded-full animate-spin" />
-                    <p className="text-xs text-[#AFA39B] tracking-wider uppercase">
+                    <div className="w-8 h-8 mx-auto border-2 border-[#E2C285] border-t-transparent rounded-full animate-spin" />
+                    <p className="text-xs text-[#A7BBA9] tracking-wider uppercase">
                       Loading Contestants...
                     </p>
                   </div>
                 ) : contestants.length === 0 ? (
-                  <div className="py-20 text-center bg-[#342D2A] rounded-3xl border border-[#4A3F39]/60 p-6 my-4">
+                  <div className="py-20 text-center bg-[#16301F] rounded-3xl border border-[#2D5A3E]/60 p-6 my-4">
                     <img
-                      src={mediaUrl("/assets/aistudio/BO_LOGO_cc0ca4aa.png")}
-                      alt="Black Owl"
-                      className="w-12 h-12 mx-auto object-contain mb-3 opacity-60"
+                      src={mediaUrl("/assets/kgt/kgt-logo.png")}
+                      alt="Kids Got Talent"
+                      className="h-12 w-auto mx-auto object-contain mb-3 opacity-60"
                     />
-                    <h3 className="font-['Cinzel'] text-sm font-bold text-[#F7F0EA] uppercase">
+                    <h3 className="font-['Fredoka'] text-sm font-bold text-[#F6F8F3] uppercase">
                       No Contestants Registered Yet
                     </h3>
-                    <p className="text-xs text-[#AFA39B] mt-1">
+                    <p className="text-xs text-[#A7BBA9] mt-1">
                       Event staff are currently registering contestants. Refresh or check back shortly!
                     </p>
                   </div>
@@ -319,25 +325,25 @@ export default function App() {
         ) : isLoading ? (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
             <img
-              src={mediaUrl("/assets/aistudio/BO_LOGO_cc0ca4aa.png")}
-              alt="Black Owl"
-              className="w-14 h-14 object-contain animate-pulse"
+              src={mediaUrl("/assets/kgt/kgt-logo.png")}
+              alt="Kids Got Talent"
+              className="h-16 w-auto object-contain animate-pulse"
             />
-            <p className="text-xs tracking-widest text-[#D8B37A] uppercase font-bold">
+            <p className="text-xs tracking-widest text-[#E2C285] uppercase font-bold">
               Connecting to Venue...
             </p>
           </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <h2 className="font-['Cinzel'] text-lg font-bold text-rose-400">
+            <h2 className="font-['Fredoka'] text-lg font-bold text-rose-400">
               Venue Outlet Not Found
             </h2>
-            <p className="text-xs text-[#AFA39B] max-w-xs">
+            <p className="text-xs text-[#A7BBA9] max-w-xs">
               {errorMsg || 'Please make sure you scanned an official venue QR code.'}
             </p>
             <button
               onClick={handleReturnHome}
-              className="py-2 px-4 rounded-xl bg-[#342D2A] text-xs font-semibold text-[#D8B37A] cursor-pointer"
+              className="py-2 px-4 rounded-xl bg-[#16301F] text-xs font-semibold text-[#E2C285] cursor-pointer"
             >
               Return to Directory
             </button>
@@ -380,8 +386,8 @@ export default function App() {
       />
 
       {/* Subtle Guest Footer */}
-      <footer className="py-3 text-center text-[10px] text-[#AFA39B]/80 border-t border-[#342D2A]/60">
-        <span>BLACK OWL • 1 BALLOT PER GUEST SESSION</span>
+      <footer className="py-3 text-center text-[10px] text-[#A7BBA9]/80 border-t border-[#16301F]/60">
+        <span>KIDS GOT TALENT • 1 VOTE PER OUTLET</span>
       </footer>
     </div>
   );
