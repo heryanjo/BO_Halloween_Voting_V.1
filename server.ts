@@ -42,11 +42,11 @@ function loadCookieSecret(): string {
 }
 const COOKIE_SECRET = loadCookieSecret();
 
-// Master PIN comes only from the environment. No hard-coded PIN exists in the code.
-const ADMIN_PIN = (process.env.ADMIN_PIN || '').trim();
-if (!ADMIN_PIN) {
-  console.warn('[security] ADMIN_PIN is not set: only staff with a personal PIN can sign in.');
-}
+// Built-in PINs, kept on purpose so venue staff can sign in easily.
+// DEFAULT_PIN works for staff without a personal PIN; the master PINs work for every staff account.
+// These values are visible to anyone who can read this repository.
+const DEFAULT_PIN = '2026';
+const MASTER_PINS = ['BLACKOWL2026', (process.env.ADMIN_PIN || '').trim()].filter(Boolean);
 
 // Brute-force protection for the PIN login: max 8 failed attempts per IP per 15 minutes.
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -57,7 +57,7 @@ function publicStaff(staff: StaffUser): StaffUser {
   const { pin: _pin, ...rest } = staff;
   return rest;
 }
-const RAW_BASE = process.env.BASE_PATH ?? '/halloween';
+const RAW_BASE = process.env.BASE_PATH ?? '/kgt';
 const BASE_PATH = RAW_BASE === '/' ? '' : RAW_BASE.replace(/\/$/, '');
 const UPLOADS_DIR = path.join(__dirname, 'public', 'uploads');
 
@@ -95,7 +95,7 @@ async function startServer() {
   // Behind nginx on the same host: take the client IP from X-Forwarded-For (used by the login limiter).
   app.set('trust proxy', 'loopback');
 
-  // Strip mount path so /halloween/api/... is handled as /api/...
+  // Strip mount path so /kgt/api/... is handled as /api/...
   if (BASE_PATH) {
     app.use((req: Request, _res: Response, next: NextFunction) => {
       if (req.url === BASE_PATH || req.url.startsWith(`${BASE_PATH}/`)) {
@@ -405,12 +405,9 @@ async function startServer() {
     const staff = STAFF_USERS[normalized];
     const enteredPin = pin ? String(pin).trim() : '';
 
-    // Valid PIN = the staff member's personal PIN, or the master ADMIN_PIN from the environment.
-    const personalPin = staff?.pin?.trim() || '';
-    const isPinValid =
-      Boolean(staff) &&
-      enteredPin.length > 0 &&
-      ((personalPin.length > 0 && enteredPin === personalPin) || (ADMIN_PIN.length > 0 && enteredPin === ADMIN_PIN));
+    // Staff with a personal PIN use it; everyone else uses DEFAULT_PIN. Master PINs always work.
+    const staffPin = staff?.pin?.trim() || DEFAULT_PIN;
+    const isPinValid = Boolean(staff) && (enteredPin === staffPin || MASTER_PINS.includes(enteredPin));
 
     if (!isPinValid) {
       recordFailure();
@@ -793,7 +790,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(
-      `[Black Owl Halloween Voting] Server running on http://0.0.0.0:${PORT}${BASE_PATH || '/'}`
+      `[KGT Christmas Voting] Server running on http://0.0.0.0:${PORT}${BASE_PATH || '/'}`
     );
   });
 }

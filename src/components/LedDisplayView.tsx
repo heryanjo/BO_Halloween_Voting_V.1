@@ -210,7 +210,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                       className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                          mediaUrl('/assets/kgt/placeholder.svg');
                       }}
                     />
                   </div>
@@ -260,7 +260,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                       className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                          mediaUrl('/assets/kgt/placeholder.svg');
                       }}
                     />
                   </div>
@@ -298,7 +298,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                       className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                          mediaUrl('/assets/kgt/placeholder.svg');
                       }}
                     />
                   </div>
@@ -386,7 +386,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
                       className="w-12 h-14 rounded-xl object-cover object-top bg-[#0B1A12] flex-shrink-0"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                          mediaUrl('/assets/kgt/placeholder.svg');
                       }}
                     />
 

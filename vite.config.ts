@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-const rawBase = process.env.BASE_PATH || '/halloween';
+const rawBase = process.env.BASE_PATH || '/kgt';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 export default defineConfig(() => {

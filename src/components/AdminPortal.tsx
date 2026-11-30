@@ -917,7 +917,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                               className="w-10 h-12 rounded-lg object-cover bg-[#08140D]"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src =
-                                  'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                                  mediaUrl('/assets/kgt/placeholder.svg');
                               }}
                             />
                           </td>
@@ -1376,7 +1376,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                         className="w-full h-full object-cover transition-transform"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src =
-                            'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80';
+                            mediaUrl('/assets/kgt/placeholder.svg');
                         }}
                       />
                     ) : (
