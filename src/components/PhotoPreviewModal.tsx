@@ -66,7 +66,7 @@ export const PhotoPreviewModal: React.FC<PhotoPreviewModalProps> = ({
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-[#E2C285] tracking-widest uppercase">
-                KGT Contestant
+                Contestant
               </span>
               <span className="text-xs text-[#A7BBA9]">
                 {contestant.votes} {contestant.votes === 1 ? 'vote' : 'votes'}

@@ -23,19 +23,19 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Brand Emblem */}
         <div className="flex items-center justify-center gap-2 mb-1.5">
           <img
-            src={mediaUrl("/assets/kgt/kgt-logo.png")}
-            alt="Kids Got Talent"
-            className="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_2px_8px_rgba(226,194,133,0.3)] transition-transform hover:scale-105"
+            src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+            alt="Black Owl Christmas Wonderland"
+            className="h-[72px] sm:h-24 w-auto object-contain drop-shadow-[0_2px_8px_rgba(226,194,133,0.3)] transition-transform hover:scale-105"
           />
         </div>
 
         {/* Headings */}
         <div className="space-y-0.5">
-          <h1 className="font-['Fredoka'] tracking-[0.22em] text-lg sm:text-xl font-bold text-[#F6F8F3] uppercase">
-            CHRISTMAS VOTING
+          <h1 className="font-['Fredoka'] tracking-[0.06em] text-base sm:text-lg font-bold text-[#F6F8F3] uppercase leading-snug text-balance">
+            Kids Got Talent &amp; Dog Show Voting
           </h1>
           <p className="tracking-[0.18em] text-[10px] sm:text-[11px] font-semibold text-[#E2C285] uppercase">
-            KIDS GOT TALENT • 1 VOTE PER OUTLET
+            1 VOTE PER OUTLET
           </p>
         </div>
 

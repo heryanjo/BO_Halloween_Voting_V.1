@@ -517,13 +517,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 pb-5 border-b border-[#16301F]">
             <img
-              src={mediaUrl("/assets/kgt/kgt-logo.png")}
-              alt="Kids Got Talent"
-              className="h-10 w-auto max-w-[110px] object-contain drop-shadow"
+              src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+              alt="Black Owl Christmas Wonderland"
+              className="h-12 w-auto max-w-[110px] object-contain drop-shadow"
             />
             <div>
               <h2 className="font-['Fredoka'] font-bold text-sm tracking-wider text-[#F6F8F3]">
-                KGT CHRISTMAS
+                BLACK OWL
               </h2>
               <span className="text-[10px] text-[#E2C285] font-semibold uppercase tracking-widest block">
                 ADMIN PORTAL
@@ -1512,7 +1512,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                     className="mt-0.5 rounded accent-[#F0C35A]"
                   />
                   <span className="text-[11px] text-[#A7BBA9] leading-tight">
-                    I confirm that the contestant has consented to photography and public display on Kids Got Talent Christmas voting boards.
+                    I confirm that the contestant has consented to photography and public display on Kids Got Talent &amp; Dog Show voting boards.
                   </span>
                 </label>
               </div>

@@ -66,7 +66,7 @@ export const VoteSuccessModal: React.FC<VoteSuccessModalProps> = ({
         )}
 
         <p className="text-xs text-[#A7BBA9] leading-relaxed mb-6">
-          Thank you for celebrating Christmas with Kids Got Talent. You can now follow the live leaderboard as rankings change throughout the night!
+          Thank you for celebrating Christmas Wonderland with Black Owl. You can now follow the live leaderboard as rankings change throughout the night!
         </p>
 
         {/* Action Buttons */}

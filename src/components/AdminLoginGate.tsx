@@ -62,12 +62,12 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
           {/* Logo & Header */}
           <div className="flex flex-col items-center text-center mb-6">
             <img
-              src={mediaUrl("/assets/kgt/kgt-logo.png")}
-              alt="Kids Got Talent"
-              className="h-16 w-auto object-contain drop-shadow-[0_4px_20px_rgba(226,194,133,0.35)] mb-3"
+              src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+              alt="Black Owl Christmas Wonderland"
+              className="h-28 w-auto object-contain drop-shadow-[0_4px_20px_rgba(226,194,133,0.35)] mb-3"
             />
-            <h1 className="font-['Fredoka'] tracking-[0.2em] text-xl font-black text-[#F6F8F3] uppercase">
-              KIDS GOT TALENT
+            <h1 className="font-['Fredoka'] tracking-[0.06em] text-base font-black text-balance text-[#F6F8F3] uppercase">
+              Kids Got Talent &amp; Dog Show Voting
             </h1>
             <p className="tracking-[0.25em] text-[11px] font-bold text-[#E2C285] uppercase mt-0.5">
               STAFF & STAGE CONTROL
@@ -159,7 +159,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
 
         {/* Security watermark */}
         <p className="mt-6 text-[10px] text-[#A7BBA9]/60 text-center uppercase tracking-widest">
-          KGT CHRISTMAS • SESSION AUDITED & SCENIC RESTRICTED
+          CHRISTMAS WONDERLAND • SESSION AUDITED & SCENIC RESTRICTED
         </p>
       </main>
     </div>

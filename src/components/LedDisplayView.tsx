@@ -143,14 +143,14 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
         {/* Left: Brand Identity */}
         <div className="flex items-center gap-5">
           <img
-            src={mediaUrl("/assets/kgt/kgt-logo.png")}
-            alt="Kids Got Talent"
-            className="h-20 w-auto object-contain drop-shadow-[0_0_20px_rgba(226,194,133,0.45)]"
+            src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+            alt="Black Owl Christmas Wonderland"
+            className="h-24 w-auto object-contain drop-shadow-[0_0_20px_rgba(226,194,133,0.45)]"
           />
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="font-['Fredoka'] tracking-[0.25em] text-3xl font-black text-[#F6F8F3] uppercase">
-                CHRISTMAS VOTE
+              <h1 className="font-['Fredoka'] tracking-[0.08em] text-2xl xl:text-3xl font-black text-[#F6F8F3] uppercase">
+                Kids Got Talent &amp; Dog Show Voting
               </h1>
               <span className="w-2 h-2 rounded-full bg-[#E2C285]"></span>
               <span className="font-['Fredoka'] text-2xl font-bold text-[#E2C285] tracking-wider uppercase">
@@ -158,7 +158,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
               </span>
             </div>
             <p className="text-xs font-bold tracking-[0.35em] text-[#F0C35A] uppercase mt-0.5">
-              KIDS GOT TALENT • LIVE LEADERBOARD
+              LIVE LEADERBOARD
             </p>
           </div>
         </div>
@@ -440,7 +440,7 @@ export const LedDisplayView: React.FC<LedDisplayViewProps> = ({ outletCode }) =>
 
       {/* 3. Footer Branding */}
       <footer className="relative z-10 px-8 py-3 border-t border-[#16301F]/80 bg-[#08140D] flex items-center justify-between text-xs text-[#A7BBA9]">
-        <span>KIDS GOT TALENT • CHRISTMAS 2026 • BLACK OWL INDONESIA</span>
+        <span>CHRISTMAS WONDERLAND 2026 • BLACK OWL INDONESIA</span>
         <span className="font-mono text-[11px]">Press 'F' for Venue Fullscreen</span>
       </footer>
     </div>
