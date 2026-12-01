@@ -280,9 +280,9 @@ export default function App() {
                 ) : contestants.length === 0 ? (
                   <div className="py-20 text-center bg-[#16301F] rounded-3xl border border-[#2D5A3E]/60 p-6 my-4">
                     <img
-                      src={mediaUrl("/assets/kgt/kgt-logo.png")}
-                      alt="Kids Got Talent"
-                      className="h-12 w-auto mx-auto object-contain mb-3 opacity-60"
+                      src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+                      alt="Black Owl Christmas Wonderland"
+                      className="h-16 w-auto mx-auto object-contain mb-3 opacity-60"
                     />
                     <h3 className="font-['Fredoka'] text-sm font-bold text-[#F6F8F3] uppercase">
                       No Contestants Registered Yet
@@ -325,9 +325,9 @@ export default function App() {
         ) : isLoading ? (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
             <img
-              src={mediaUrl("/assets/kgt/kgt-logo.png")}
-              alt="Kids Got Talent"
-              className="h-16 w-auto object-contain animate-pulse"
+              src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+              alt="Black Owl Christmas Wonderland"
+              className="h-24 w-auto object-contain animate-pulse"
             />
             <p className="text-xs tracking-widest text-[#E2C285] uppercase font-bold">
               Connecting to Venue...
@@ -387,7 +387,7 @@ export default function App() {
 
       {/* Subtle Guest Footer */}
       <footer className="py-3 text-center text-[10px] text-[#A7BBA9]/80 border-t border-[#16301F]/60">
-        <span>KIDS GOT TALENT • 1 VOTE PER OUTLET</span>
+        <span>CHRISTMAS WONDERLAND • 1 VOTE PER OUTLET</span>
       </footer>
     </div>
   );

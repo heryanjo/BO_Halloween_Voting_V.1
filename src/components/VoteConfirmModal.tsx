@@ -27,12 +27,12 @@ export const VoteConfirmModal: React.FC<VoteConfirmModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
     >
       <div className="kgt-frame w-full max-w-sm bg-[#16301F] rounded-[28px] p-5 shadow-2xl flex flex-col items-center text-center">
-        {/* KGT mini seal */}
-        <div className="h-12 mb-2 flex items-center justify-center">
+        {/* Event logo */}
+        <div className="h-16 mb-2 flex items-center justify-center">
           <img
-            src={mediaUrl("/assets/kgt/kgt-logo.png")}
-            alt="Kids Got Talent"
-            className="h-12 w-auto object-contain drop-shadow"
+            src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+            alt="Black Owl Christmas Wonderland"
+            className="h-16 w-auto object-contain drop-shadow"
           />
         </div>
 
@@ -40,7 +40,7 @@ export const VoteConfirmModal: React.FC<VoteConfirmModalProps> = ({
           CONFIRM YOUR VOTE?
         </h3>
         <p className="text-xs text-[#A7BBA9] mb-4">
-          Kids Got Talent Christmas at {outletName}
+          Kids Got Talent &amp; Dog Show at {outletName}
         </p>
 
         {/* Contestant Highlight Card */}

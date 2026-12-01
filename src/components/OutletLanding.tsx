@@ -32,18 +32,18 @@ export const OutletLanding: React.FC<OutletLandingProps> = ({
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-10">
           <img
-            src={mediaUrl("/assets/kgt/kgt-logo.png")}
-            alt="Kids Got Talent"
-            className="w-[min(88vw,560px)] h-auto object-contain drop-shadow-[0_4px_25px_rgba(226,194,133,0.4)] mb-4 hover:scale-105 transition-transform"
+            src={mediaUrl("/assets/kgt/wonderland-logo.webp")}
+            alt="Black Owl Christmas Wonderland"
+            className="w-[min(82vw,460px)] h-auto object-contain drop-shadow-[0_4px_25px_rgba(226,194,133,0.4)] mb-4 hover:scale-105 transition-transform"
           />
           <h1
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            className="tracking-[0.25em] text-2xl sm:text-4xl font-black text-[#F6F8F3] uppercase"
+            className="tracking-[0.08em] text-xl sm:text-3xl font-black text-[#F6F8F3] uppercase text-balance max-w-3xl"
           >
-            CHRISTMAS VOTING
+            Kids Got Talent &amp; Dog Show Voting
           </h1>
           <p className="tracking-[0.35em] text-xs sm:text-sm font-bold text-[#E2C285] uppercase mt-1">
-            KIDS GOT TALENT • BLACK OWL
+            BLACK OWL
           </p>
           <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#16301F] border border-[#2D5A3E] text-xs text-[#A7BBA9]">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -150,7 +150,7 @@ export const OutletLanding: React.FC<OutletLandingProps> = ({
 
       {/* Footer */}
       <footer className="relative z-10 py-5 text-center text-xs text-[#A7BBA9] border-t border-[#16301F] bg-[#0D1F15]/70">
-        KIDS GOT TALENT • CHRISTMAS 2026 • BLACK OWL INDONESIA
+        CHRISTMAS WONDERLAND 2026 • BLACK OWL INDONESIA
       </footer>
     </div>
   );

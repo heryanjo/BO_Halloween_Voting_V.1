@@ -790,7 +790,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(
-      `[KGT Christmas Voting] Server running on http://0.0.0.0:${PORT}${BASE_PATH || '/'}`
+      `[Christmas Wonderland Voting] Server running on http://0.0.0.0:${PORT}${BASE_PATH || '/'}`
     );
   });
 }

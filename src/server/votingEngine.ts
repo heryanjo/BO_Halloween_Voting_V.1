@@ -323,7 +323,7 @@ export class VotingEngine {
           costume: tmpl.ig,
           instagram: tmpl.ig,
           phoneNumber: tmpl.phone,
-          description: `Demo contestant for Kids Got Talent at ${this.outlets.get(outletCode)?.name}.`,
+          description: `Demo contestant for Kids Got Talent & Dog Show at ${this.outlets.get(outletCode)?.name}.`,
           imageUrl: SEED_PHOTOS[photoIdx % SEED_PHOTOS.length],
           votes: voteCount,
           isActive: true,
